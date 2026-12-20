@@ -1,0 +1,1387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Sky’s Recipe Box</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sky's Recipes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#7D2E3B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Karla:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F6F0E1;
+    --card: #FFFCF6;
+    --ink: #2B2420;
+    --ink-soft: #6B5D50;
+    --plum: #7D2E3B;
+    --plum-dark: #5E2029;
+    --sage: #6E7F5C;
+    --gold: #C08F3E;
+    --line: #E5D9C0;
+    --flag-bg: #F3E4CE;
+    --flag-ink: #8A5522;
+    --shadow: rgba(43,36,32,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #201A15;
+      --card: #2B2420;
+      --ink: #F1E7D8;
+      --ink-soft: #C3B39F;
+      --plum: #E28C98;
+      --plum-dark: #C96F7E;
+      --sage: #9FB187;
+      --gold: #D9B36B;
+      --line: #4A3F34;
+      --flag-bg: #3E3323;
+      --flag-ink: #E3B36A;
+      --shadow: rgba(0,0,0,0.45);
+    }
+  }
+  :root[data-theme="dark"] {
+    --paper: #201A15;
+    --card: #2B2420;
+    --ink: #F1E7D8;
+    --ink-soft: #C3B39F;
+    --plum: #E28C98;
+    --plum-dark: #C96F7E;
+    --sage: #9FB187;
+    --gold: #D9B36B;
+    --line: #4A3F34;
+    --flag-bg: #3E3323;
+    --flag-ink: #E3B36A;
+    --shadow: rgba(0,0,0,0.45);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Karla', -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    padding-bottom: 3rem;
+  }
+  h1, h2, h3, .display {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 0;
+  }
+  button, input { font-family: inherit; font-size: inherit; }
+  a { color: var(--plum); }
+
+  .wrap { max-width: 720px; margin: 0 auto; padding: 0 1.1rem; }
+
+  header.top {
+    padding: 2.1rem 0 1rem;
+    text-align: center;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.3rem;
+  }
+  header.top h1 { font-size: 2.15rem; letter-spacing: 0.01em; }
+  header.top p.sub {
+    color: var(--ink-soft);
+    margin-top: 0.4rem;
+    font-size: 0.98rem;
+  }
+
+  .controls { display: flex; flex-direction: column; gap: 0.7rem; margin-bottom: 0.6rem; }
+  .search-row { display: flex; gap: 0.5rem; }
+  input[type="search"] {
+    flex: 1;
+    padding: 0.72rem 0.9rem;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    min-height: 48px;
+  }
+  input[type="search"]:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+  .search-row input[type="search"] { min-width: 0; }
+  .btn {
+    border: 1px solid var(--line);
+    background: var(--card);
+    color: var(--ink);
+    border-radius: 10px;
+    padding: 0.7rem 1.05rem;
+    min-height: 48px;
+    cursor: pointer;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .btn:focus-visible, [tabindex]:focus-visible, button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+  .btn.primary { background: var(--plum); border-color: var(--plum); color: #fff; }
+  .btn.primary:hover { background: var(--plum-dark); }
+  .btn:hover { background: var(--paper); }
+
+  .tabs {
+    display: flex;
+    gap: 0.5rem;
+    overflow-x: auto;
+    padding-bottom: 0.3rem;
+    -ms-overflow-style: none;
+    scrollbar-width: thin;
+  }
+  .tab {
+    flex: 0 0 auto;
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px 8px 0 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-bottom: 3px solid transparent;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-size: 0.92rem;
+    font-weight: 600;
+    min-height: 44px;
+  }
+  .tab.active {
+    color: var(--plum);
+    border-bottom: 3px solid var(--gold);
+    background: var(--card);
+  }
+
+  .subtabs {
+    display: flex;
+    gap: 0.4rem;
+    overflow-x: auto;
+    margin: 0.55rem 0 0.9rem;
+    padding-left: 0.2rem;
+    border-left: 3px solid var(--sage);
+  }
+  .subtab {
+    flex: 0 0 auto;
+    padding: 0.4rem 0.75rem;
+    border-radius: 999px;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-size: 0.84rem;
+    font-weight: 600;
+    min-height: 38px;
+  }
+  .subtab.active { background: var(--sage); color: #fff; border-color: var(--sage); }
+
+  .count-line { color: var(--ink-soft); font-size: 0.9rem; margin: 0.2rem 0 0.9rem; }
+
+  .list { display: flex; flex-direction: column; gap: 0.65rem; }
+  .card {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px var(--shadow);
+    cursor: pointer;
+    overflow: hidden;
+  }
+  .card:hover { border-color: var(--gold); }
+  .card .tabmark { width: 8px; background: var(--gold); flex-shrink: 0; }
+  .card .body { padding: 0.85rem 1rem; flex: 1; min-width: 0; display: flex; justify-content: space-between; align-items: flex-start; gap: 0.4rem; }
+  .card .body-main { flex: 1; min-width: 0; }
+  .card h3 { font-size: 1.12rem; margin-bottom: 0.25rem; }
+  .card .meta-line { color: var(--ink-soft); font-size: 0.88rem; }
+  .card .flagchip {
+    display: inline-block;
+    margin-top: 0.35rem;
+    background: var(--flag-bg);
+    color: var(--flag-ink);
+    font-size: 0.78rem;
+    font-weight: 700;
+    padding: 0.18rem 0.5rem;
+    border-radius: 6px;
+  }
+  .star-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--ink-soft);
+    padding: 0.15rem 0.25rem;
+    flex-shrink: 0;
+  }
+  .star-btn.active { color: var(--gold); }
+
+  .empty {
+    text-align: center;
+    color: var(--ink-soft);
+    padding: 3rem 1rem;
+  }
+
+  /* Detail view */
+  .detail-header { display: flex; justify-content: space-between; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+  .back { background: none; border: none; color: var(--plum); font-weight: 700; cursor: pointer; padding: 0.5rem 0.2rem; min-height: 44px; }
+  .detail h2.display { font-size: 1.9rem; margin-bottom: 0.35rem; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+  .cat-badge {
+    display: inline-block;
+    background: var(--sage);
+    color: #fff;
+    font-size: 0.8rem;
+    font-weight: 700;
+    padding: 0.25rem 0.6rem;
+    border-radius: 6px;
+  }
+  .cat-badge.sub { background: transparent; border: 1px solid var(--gold); color: var(--gold); }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 1rem; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 7px;
+  }
+  .flagbanner {
+    background: var(--flag-bg);
+    color: var(--flag-ink);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    font-size: 0.92rem;
+    margin-bottom: 1.1rem;
+  }
+  .flagbanner strong { display: block; margin-bottom: 0.15rem; }
+
+  .section-title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+    font-size: 1.25rem;
+    margin: 1.4rem 0 0.6rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--line);
+  }
+  ul.ingredients { list-style: none; margin: 0; padding: 0; }
+  ul.ingredients li {
+    padding: 0.55rem 0.2rem;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+    font-size: 1.03rem;
+    display: flex;
+    gap: 0.6rem;
+    align-items: baseline;
+  }
+  ul.ingredients li:last-child { border-bottom: none; }
+  ul.ingredients li .box {
+    flex-shrink: 0;
+    width: 18px; height: 18px;
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    margin-top: 0.15rem;
+  }
+  ul.ingredients li.done { color: var(--ink-soft); text-decoration: line-through; }
+  ul.ingredients li.done .box { background: var(--gold); }
+
+  ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; }
+  ol.steps li {
+    counter-increment: step;
+    padding: 0.55rem 0 0.55rem 2.6rem;
+    position: relative;
+    font-size: 1.03rem;
+    border-bottom: 1px solid var(--line);
+  }
+  ol.steps li:last-child { border-bottom: none; }
+  ol.steps li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 0.5rem;
+    width: 1.9rem; height: 1.9rem;
+    background: var(--plum);
+    color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 0.9rem;
+  }
+
+  .notes-box {
+    background: var(--paper);
+    border: 1px dashed var(--gold);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    margin-top: 1.3rem;
+    font-family: 'Caveat', cursive;
+    font-size: 1.35rem;
+    line-height: 1.35;
+    color: var(--plum-dark);
+  }
+  .source-line {
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+    font-size: 0.88rem;
+  }
+
+  .print-btn { margin-top: 1.6rem; }
+
+  footer.foot {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    margin-top: 2.5rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--line);
+  }
+
+  @media print {
+    header.top, .controls, .list, .count-line, .back, .print-btn, footer.foot, .star-btn { display: none !important; }
+    body { background: #fff; color: #000; padding: 0; }
+    .detail h2.display { font-size: 1.6rem; }
+    .cat-badge, .chip, .flagbanner { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+
+  @media (max-width: 420px) {
+    header.top h1 { font-size: 1.8rem; }
+    body { font-size: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+
+<script>
+const RECIPES = [
+{ id:1, title:"Cinnamon Breakfast Bites", categories:["Breakfast"],
+  meta:{servings:"6", prep:"10 min", cook:"15 min", total:"25 min"},
+  source:"Six Sisters' Stuff (adapted from Taste of Home)",
+  ingredients:["1⅓ cups flour","1 cup rice krispies cereal, coarsely crushed","2 tablespoons sugar","3 teaspoons baking powder","½ teaspoon salt","¼ cup butter-flavored shortening","½ cup milk","1½ teaspoon cinnamon","⅔ cup sugar","⅓ cup butter, melted"],
+  instructions:["In a mixing bowl, combine the flour, crushed cereal, 2 tablespoons sugar, baking powder, and salt.","Cut in the shortening until mixture resembles coarse crumbs.","Stir in milk just until moistened. (The mixture is kind of dry, but if it's too dry add an extra teaspoon of milk so it's all barely moistened.)","Shape into 1 inch balls.","In a small bowl combine the cinnamon and ⅔ cup sugar.","Dip each ball into butter, then roll into the cinnamon/sugar mixture.","Arrange in a single layer in an 8x8 baking dish lightly sprayed with non-stick cooking spray.","Bake at 420 degrees for 15 to 17 minutes.","Makes 2 dozen breakfast bites."],
+  notes:null, status:"complete" },
+
+{ id:2, title:"Sweet Cornbread Muffins", categories:["Breakfast","Sides"],
+  meta:{},
+  source:"Cooking with Directions (adapted from Cooking on the Side)",
+  ingredients:["1½ cups all-purpose flour","⅔ cup granulated sugar","½ cup yellow corn meal","1 tablespoon baking powder","½ teaspoon salt","1¼ cups milk","2 large eggs, lightly beaten","⅓ cup vegetable oil","3 tablespoons butter or margarine, melted","2 tablespoons honey"],
+  instructions:["Preheat oven to 350°F. Grease or paper-line 18 to 20 muffin cups.","Sift together flour, sugar, corn meal, baking powder and salt in a medium bowl. In a separate small bowl, combine milk, eggs, vegetable oil and butter; mix well. Add to flour mixture; stir just until blended. Add honey and mix well. Pour into prepared muffin cups, filling ⅔ full.","Bake for 18 to 20 minutes or until a wooden pick inserted in the center comes out clean. Cool in pans on wire racks."],
+  notes:null, status:"complete" },
+
+{ id:3, title:"Jumbo Blueberry Muffins", categories:["Breakfast"],
+  meta:{yield:"15-16 standard or 30 mini muffins"},
+  source:"Sally's Baking Addiction",
+  ingredients:["3 cups all-purpose flour (careful not to overmeasure)","4 teaspoons baking powder","½ teaspoon salt","1 teaspoon ground cinnamon","2 eggs, room temperature preferred","1 cup granulated sugar","1 cup milk (buttermilk preferred)","½ cup canola oil (or vegetable or melted coconut oil)","1 teaspoon vanilla extract","1½ cups fresh or frozen blueberries","coarse sugar for sprinkling (optional)"],
+  instructions:["Preheat oven to 425°F. Spray muffin tin with non-stick spray or line with muffin liners. Set aside.","In a large bowl, gently toss together flour, baking powder, salt, and cinnamon — a 20 second toss to disperse everything. Set aside.","In a medium bowl, whisk together eggs and sugar until combined. Mix in milk, oil, and vanilla. Fold wet ingredients into dry ingredients and mix by hand. Avoid overmixing — the batter will be very thick and somewhat lumpy. Fold in the blueberries.","Pour batter into prepared muffin tins, filling all the way to the top. Top with coarse sugar if using. Bake at 425°F for 5 minutes, then reduce to 375°F and continue baking 25-26 minutes until tops are lightly golden and centers appear set. Cool 10 minutes in pan before enjoying."],
+  notes:"Buttermilk is preferred for the moistest texture — 1% or higher milk fat, almond milk, or soy milk are all fine too. Muffins freeze well for up to 3 months.", status:"complete" },
+
+{ id:4, title:"Lemon-Strawberry Trifle", categories:["Desserts","Holidays"],
+  subcategories:{"Desserts":["Cakes, Pies & Trifles"], "Holidays":["Easter"]},
+  meta:{servings:"12", prep:"30 min", cook:"10 min", extra:"Chill 6 hr"},
+  source:"All You magazine, March 2012",
+  ingredients:["Sauce: 4 cups fresh strawberries","Sauce: 2 tbsp lemon juice","Sauce: ¼ cup sugar","Filling: 1 (11-oz) jar lemon curd","Filling: 1 cup heavy cream","Filling: ¾ cup plain Greek yogurt (not nonfat)","Filling: ¼ cup sugar","Trifle: 1 (16-oz) loaf pound cake, store-bought or homemade","Trifle: ⅓ cup seedless strawberry jam","Trifle: 1 cup heavy cream"],
+  instructions:["Make sauce: Hull and slice strawberries. Mix 1 cup berries with lemon juice and 2 Tbsp sugar in a large bowl; mash into a chunky pulp with a fork. Combine another 1 cup berries and 2 Tbsp sugar in a small saucepan over medium heat; cook, stirring, until berries release liquid (about 2 min), then increase heat to medium-high and cook until thick and pulpy (about 5 min more). Stir cooked berries into mashed berries and cool slightly.","Make filling: Put lemon curd in a large bowl. In a separate bowl, beat cream, yogurt and sugar until stiff peaks form. Stir a quarter of the whipped cream into the lemon curd, then gently fold in the rest.","Assemble trifle: Trim both ends of the cake and cut crosswise into ⅓-inch slices. Spread each slice thinly with jam. Spread ½ cup lemon filling in the bottom of a 14-cup trifle bowl. Top with jam-side-up cake slices, trimming as needed for a flat layer. Pour ½ cup strawberry sauce over, distributing fruit evenly, then a third of the remaining sliced berries. Build two more layers the same way, so the layers show through the glass. Cover and refrigerate at least 6 hours or overnight.","Just before serving, whip the remaining 1 cup cream to medium-firm peaks and spread decoratively on top. Spoon into individual bowls and serve immediately."],
+  notes:"Get a head start: make the strawberry sauce up to a day in advance and keep tightly covered and refrigerated. Tagged Easter since the original page ran under an Easter feature.", status:"complete" },
+
+{ id:5, title:"Banana Crumb Muffins", categories:["Breakfast"],
+  meta:{prep:"15 min", cook:"20 min", total:"35 min", servings:"10"},
+  source:"Allrecipes.com — submitted by Lisa Kreft",
+  ingredients:["1½ cups all-purpose flour","1 teaspoon baking soda","1 teaspoon baking powder","½ teaspoon salt","3 bananas, mashed","¾ cup white sugar","1 egg, lightly beaten","⅓ cup butter, melted","⅓ cup packed brown sugar","2 tablespoons all-purpose flour","⅛ teaspoon ground cinnamon","1 tablespoon butter"],
+  instructions:["Preheat oven to 375°F. Lightly grease 10 muffin cups, or line with muffin papers.","In a large bowl, mix together 1½ cups flour, baking soda, baking powder and salt. In another bowl, beat together bananas, sugar, egg and melted butter. Stir the banana mixture into the flour mixture just until moistened. Spoon batter into prepared muffin cups.","In a small bowl, mix together brown sugar, 2 tablespoons flour and cinnamon. Cut in 1 tablespoon butter until mixture resembles coarse cornmeal. Sprinkle topping over muffins.","Bake for 18 to 20 minutes, until a toothpick inserted into the center of a muffin comes out clean."],
+  notes:"\"A basic banana muffin is made extraordinary with a cinnamon-and-brown-sugar streusel topping.\"", status:"complete" },
+
+{ id:6, title:"Salted Caramel Butter Bars", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{prep:"15 min", cook:"45 min", total:"1 hr", servings:"24"},
+  source:"Hayley Parker, The Domestic Rebel",
+  ingredients:["2 cups (4 sticks) unsalted butter, softened","1 cup white sugar","1½ cups powdered sugar","1 Tbsp vanilla extract","4 cups all-purpose flour, plus 2 Tbsp","1 (11.5 oz) jar salted caramel sauce","Sea salt"],
+  instructions:["Preheat oven to 325°F. Line a 13x9\" baking pan with foil, extending the sides over the edges. Spray liberally with cooking spray and set aside.","Beat together the butter and sugar until creamy and fluffy, about 2 minutes. Beat in the powdered sugar and vanilla, then beat in the 4 cups of flour until a soft dough forms. Press HALF of the dough evenly into the bottom of the pan. Refrigerate the remaining dough.","Bake the crust for 15 minutes. Remove from the oven (keep it on). Combine the caramel sauce and remaining 2 Tbsp flour until blended, then pour evenly into the crust. Crumble the remaining dough on top to cover the caramel layer. Sprinkle lightly with sea salt.","Return to the oven and bake an additional 25-30 minutes, until golden brown and the caramel is bubbly. Cool completely before cutting into squares."],
+  notes:"I like Smucker's Simple Delights caramel sauce, or Trader Joe's Fleur de Sel — either works great.", status:"complete" },
+
+{ id:7, title:"S'mores Bars", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{prep:"12 min", cook:"18 min", total:"30 min", servings:"16"},
+  source:"The Gunny Sack",
+  ingredients:["½ tsp water","½ tsp baking soda","½ cup shortening","⅓ cup brown sugar, packed","⅓ cup granulated sugar","½ tsp vanilla","1 egg","½ tsp salt","½ cup flour","½ cup graham cracker crumbs (5 sheets)","1 cup mini Hershey's Kisses, divided","1 cup mini marshmallows"],
+  instructions:["Preheat oven to 350 degrees.","Mix baking soda and water; set aside.","Cream together shortening, granulated sugar and brown sugar.","Add vanilla, egg and the baking soda/water mix.","Gradually beat in flour, graham cracker crumbs and salt.","Mix in ½ cup of the mini Hershey's Kisses by hand.","Spread in a greased 8 inch square pan.","Bake at 350°F for 18-20 minutes.","Remove from oven and turn the broiler on.","Sprinkle mini marshmallows over the bars.","Place under the broiler for 30-60 seconds, to toast marshmallows.","Turn oven off and remove the bars.","Sprinkle with the remaining ½ cup Kisses and return to the still-warm oven for a couple of minutes to soften them."],
+  notes:null, status:"complete" },
+
+{ id:8, title:"Paula Deen's Peach Cobbler", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{prep:"15 min", cook:"45 min", total:"1 hr"},
+  source:"StockpilingMoms.com",
+  ingredients:["4 cups peeled, sliced peaches","2 cups sugar, divided","⅓ cup water","8 tablespoons butter","1½ cups self-rising flour","1½ cups milk","Ground cinnamon, optional"],
+  instructions:["Preheat oven to 350 degrees F.","Combine the peaches, 1 cup sugar, and water in a saucepan and mix well.","Bring to a boil and simmer for 10 minutes, then remove from heat.","Put the butter in a 3-quart baking dish and place in the oven to melt.","Mix the remaining 1 cup sugar, flour, and milk slowly to prevent clumping, then pour over the melted butter. Do not stir.","Spoon the fruit on top, gently pouring in the syrup. Sprinkle with cinnamon if using — the batter will rise to the top during baking.","Bake for 30 to 45 minutes."],
+  notes:null, status:"complete" },
+
+{ id:9, title:"Strawberry Pretzel Salad", categories:["Salads","Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{prep:"10 min", cook:"10 min", total:"3 hr 10 min", servings:"8-12"},
+  source:"Natasha's Kitchen",
+  ingredients:["6 oz package strawberry Jell-O","2 cups boiling water","2½ cups salted pretzels (before crushing)","¼ cup granulated sugar","1 stick (8 Tbsp) unsalted butter","8 oz cream cheese, softened","½ cup granulated sugar","8 oz tub Cool Whip, thawed in the fridge","1 lb fresh strawberries, hulled and sliced"],
+  instructions:["Preheat oven to 350°F. Combine the strawberry Jell-O with 2 cups boiling water and stir until completely dissolved. Set aside to cool to room temperature.","Crush the pretzels in a sturdy ziploc bag, using a rolling pin.","In a medium saucepan, melt the butter, then add ¼ cup sugar and stir. Mix in the crushed pretzels. Press evenly into the bottom of a 13x9 glass dish and bake 10 minutes at 350°F, then cool to room temperature.","While the pretzel layer cools, beat the cream cheese and ½ cup sugar until fluffy with no streaks. Fold in the Cool Whip until smooth, and spread all the way to the edges of the dish to create a seal so the jello doesn't leak into the pretzels. Refrigerate 30 minutes.","Stir the sliced strawberries into the room-temperature jello, then pour and spread evenly over the cooled cream cheese layer. Refrigerate until set (2-4 hours)."],
+  notes:"If it's cold outside, cover the pretzel layer with a tea towel and set it outside to cool faster — just hope the neighbor's cat doesn't get it. Filed under both Salads and Desserts since it genuinely straddles the two.", status:"complete" },
+
+{ id:10, title:"No-Bake Peanut Butter Cheerio Bars", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{prep:"10 min", cook:"2 min", total:"12 min", servings:"24"},
+  source:"The Farmwife Cooks",
+  ingredients:["5 cups Cheerios","½ cup peanut butter","6 cups mini marshmallows","3 Tablespoons butter"],
+  instructions:["In a large pot, melt the butter and marshmallows, stirring occasionally, until blended.","Remove from heat.","Add the peanut butter and mix.","Add the Cheerios.","Place mixture in a greased 9x13 inch pan and pat into place.","Let cool before serving."],
+  notes:null, status:"complete" },
+
+{ id:11, title:"Copycat Dole Pineapple Whip", categories:["Desserts","Drinks"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{},
+  source:"cincyshopper.com",
+  ingredients:["2 cups frozen pineapple chunks","8 oz frozen whipped topping (like Cool Whip)","3 Tbsp honey or 2 Tbsp sugar","6 oz pineapple juice"],
+  instructions:["Blend all ingredients in a strong blender or food processor until whipped.","If the mixture is too runny, add ¼ cup ice and process further.","For a creamier whip, transfer to a piping bag with a star tip and pipe into cups."],
+  notes:null, status:"complete" },
+
+{ id:12, title:"Grilled Georgia Peaches and Ice Cream", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{},
+  source:"General Mills / Tablespoon.com",
+  ingredients:["4 ripe but firm Georgia peaches","¼ cup dark brown sugar","2 teaspoons vanilla","Vanilla bean ice cream"],
+  instructions:["Clean the grill grate and preheat grill to high.","Wash and quarter the peaches, leaving skin on and removing pits. Toss with the brown sugar and vanilla until coated. Let sit 15 minutes until the coating turns caramely, then toss again.","Place peach slices on the grill, skin side up. Cook 3-4 minutes, reducing heat as needed to avoid burning, then flip (still skin side up) and cook the other side another 3-4 minutes, until grill marks appear and peaches are cooked.","Remove to a plate and cool slightly before serving with a scoop of vanilla bean ice cream, surrounded by the grilled peach slices. Garnish with whipped cream or a mint sprig if desired."],
+  notes:null, status:"complete" },
+
+{ id:13, title:"Spiced Pears and Pomegranate", categories:["Desserts","Holidays"],
+  subcategories:{"Desserts":["Fruit Desserts & Cobblers"], "Holidays":["Thanksgiving"]},
+  meta:{prep:"10 min", total:"10 min", servings:"4"},
+  source:"Allrecipes.com — submitted by misslisa",
+  ingredients:["3 pears, peeled, cored and cut into wedges","1 pomegranate, skin and membrane removed","1 tablespoon fresh lemon juice","2 tablespoons light brown sugar","¼ teaspoon ground nutmeg","½ teaspoon ground cinnamon","2 tablespoons chopped almonds (optional)","Fresh mint sprigs for garnish (optional)"],
+  instructions:["Place the sliced pears and pomegranate seeds in a bowl and toss with lemon juice to coat. Combine the brown sugar, nutmeg, and cinnamon in a small bowl, then mix into the fruit. Cover and refrigerate at least 1 hour before serving to blend the flavors. Serve in individual dishes, garnished with chopped almonds and a sprig of mint."],
+  notes:"\"An easy fruit dessert made with fall fruit that can be served with a cheese selection.\" Tagged Thanksgiving as a fall dessert.", status:"complete" },
+
+{ id:14, title:"Orange Glazed Cranberry Bread", categories:["Breakfast","Desserts","Holidays"],
+  subcategories:{"Desserts":["Muffins & Quick Breads"], "Holidays":["Christmas","Thanksgiving"]},
+  meta:{prep:"20 min", total:"1 hr 20 min plus cooling", yield:"1 loaf"},
+  source:"Sally's Baking Addiction",
+  ingredients:["Streusel: ¼ cup all-purpose flour","Streusel: 2 Tbsp granulated sugar","Streusel: ½ tsp ground cinnamon","Streusel: 3 Tbsp unsalted butter, cold","Bread: 2 cups all-purpose flour","Bread: 1 tsp baking soda","Bread: ½ tsp salt","Bread: 1 cup chopped cranberries, fresh or frozen (unthawed)","Bread: ⅓ cup chopped pecans, optional","Bread: 1 large egg, room temperature","Bread: ⅓ cup light brown sugar (or dark)","Bread: ½ cup granulated sugar","Bread: ⅓ cup vegetable oil (or canola, or melted coconut oil)","Bread: 1 cup buttermilk (no substitutions)","Bread: 1 tsp vanilla extract","Bread: 2 Tbsp orange zest","Glaze: 1 cup confectioners' sugar","Glaze: 1-2 Tbsp orange juice","Glaze: orange zest, to taste"],
+  instructions:["Preheat oven to 350°F. Spray a 9x5 loaf pan with nonstick spray. A dark metal loaf pan helps it brown evenly.","Make the streusel first: toss the flour, sugar, and cinnamon together, then cut in the cold butter with a pastry cutter, your hands, or two forks. Some large crumbs are fine. Set aside.","Make the bread: toss the flour, baking soda, salt, cranberries, and pecans together in a large bowl. In a medium bowl, whisk the egg, then whisk in the brown and granulated sugars until no lumps remain. Slowly whisk in the buttermilk, oil, vanilla, and orange zest. Pour the wet ingredients into the dry and gently whisk until just combined — try hard not to overmix.","Pour the batter into the prepared pan. Top evenly with the streusel, pressing gently so it sticks.","Bake 45 minutes to 1 hour, covering with foil about halfway through for even browning. It's done when a toothpick comes out clean (mine took about 59 minutes — oven times vary).","Make the glaze: whisk the confectioners' sugar and orange juice together, then whisk in orange zest to taste.","Once the bread has cooled completely, pour the glaze evenly over the top."],
+  notes:"1 cup dried cranberries can be used instead of fresh/frozen. A room-temperature egg helps — drop a cold one in warm water for 5 minutes. Make ahead: bake the bread a day in advance and glaze right before serving. Unglazed bread keeps 5 days at room temp or in the fridge; glazed bread should be refrigerated and eaten within 5-7 days. Tagged both Christmas and Thanksgiving for the cranberry-orange combo.", status:"complete" },
+
+{ id:15, title:"Banana Fritters", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{prep:"5 min", cook:"15 min", total:"20 min", servings:"25"},
+  source:"OMG Chocolate Desserts",
+  ingredients:["About 4 large bananas","1 cup all-purpose flour","1½ teaspoon baking powder","1 teaspoon cinnamon","¼ cup sugar","Pinch of salt","1 egg white","1 cup plain Greek yogurt","Vegetable oil for frying","Powdered sugar for dusting"],
+  instructions:["Peel the bananas and cut into 1½ inch long pieces.","In a bowl, mix together the flour, baking powder, sugar, salt and cinnamon.","Add the egg white and yogurt to the dry ingredients and stir well with a wooden spoon until smooth.","Heat about 2 inches of oil in a frying pan to about 350°F — be careful not to overheat it or the fritters will brown too fast.","Using a fork, dip each banana piece into the batter to coat well, then transfer to the oil and fry until golden brown. Work in small batches.","Remove to a paper-towel-lined plate to drain.","Sprinkle with powdered sugar and serve."],
+  notes:null, status:"complete" },
+
+{ id:16, title:"Best Carne Asada Marinade Recipe Ever!", categories:["Entrees"], subcategories:{"Entrees":["Beef","Grill/Smoke"]},
+  meta:{servings:"4-6, with leftovers", prep:"20 min", extra:"Marinate up to 48 hr"},
+  source:"This Mama Cooks",
+  ingredients:["¼ cup olive oil","1 cup malt vinegar (any vinegar works in a pinch)","⅓ cup lime juice or lemon juice","⅓ cup orange juice","1 cup water","2 tablespoons fresh garlic, minced","1 tablespoon ground white pepper","1½ tablespoons salt","1 tablespoon ground cumin","1 tablespoon chili powder","1 tablespoon Mexican oregano","¼ teaspoon ground cloves","1 orange, sliced","¼ bunch cilantro, chopped","5-6 pounds skirt steak"],
+  instructions:["Combine all ingredients except the steak in a large bowl and whisk to combine.","Place the meat in a gallon-sized freezer bag, a shallow baking dish, or a non-reactive (plastic or glass) storage container with a lid.","Pour the marinade over the meat, cover or seal, and marinate in the refrigerator overnight up to 48 hours."],
+  notes:null, status:"incomplete", statusNote:"The scan cuts off right after the marinating step, under the header \"Grilling the marinated carne asada:\" — the actual grilling instructions are on a page that didn't make it into this scan." },
+
+{ id:17, title:"Chocolate Chip Banana Muffins", categories:["Breakfast"],
+  meta:{yield:"12 muffins"},
+  source:null,
+  ingredients:["1 cup white sugar","2 cups flour","1 teaspoon baking soda","1 teaspoon vanilla","3 tablespoons sour cream","2 eggs","½ cup butter, softened","2-3 ripe bananas (always use 3)","¾ cup chocolate chips"],
+  instructions:["Mix all ingredients together until moistened.","Pour into a greased muffin tray or use paper liners.","Bake at 350°F for 20 minutes or until golden brown.","Recipe makes 12 muffins."],
+  notes:"Add extra chocolate chips to the tops of the muffins before baking.", status:"complete" },
+
+{ id:18, title:"Easy Dipped Sugar Cookie Sticks", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{prep:"30 min", total:"1 hr 10 min", servings:"30"},
+  source:"Pillsbury.com",
+  ingredients:["1 roll (16.5 oz) Pillsbury refrigerated sugar cookies","¼ cup all-purpose flour","8 oz white candy coating (almond bark), cut into pieces","2 tablespoons white decorator sugar crystals, decors or sprinkles"],
+  instructions:["Heat oven to 350°F. Let cookie dough stand at room temperature 10 minutes to soften. Line a large cookie sheet with parchment paper.","In a large bowl, break up the cookie dough. Add flour and stir until well blended. Press into a 15x8-inch rectangle on the cookie sheet. With a pizza cutter or sharp knife, cut into 30 (4x1-inch) sticks, but don't separate them.","Bake 12 to 15 minutes, until edges are light golden brown. Cool 2 minutes, then cut the sticks again. Cool 1 more minute, then move to cooling racks, separating into individual sticks. Cool completely, about 20 minutes.","Melt the candy coating as directed on the package. Dip one end of each stick into the coating, then dip or sprinkle with sugar crystals."],
+  notes:null, status:"complete" },
+
+{ id:19, title:"The Best Cranberry-Orange Muffins Ever!", categories:["Breakfast"],
+  meta:{},
+  source:"momsneedtoknow.com — author Mindi",
+  ingredients:["2 cups flour","¾ cup light brown sugar","2 tsp baking powder","2 eggs","¾ cup orange juice","1 Tbsp orange zest","⅓ cup vegetable oil","1 cup chopped fresh cranberries (or 1 cup dried, if you can't find fresh)"],
+  instructions:["Preheat oven to 375°F.","Line a muffin pan with paper liners (or just spray the tin with non-stick spray).","Mix together the flour, brown sugar and baking powder. Set aside.","Beat together the eggs, orange juice, zest and oil.","Add the wet ingredients to the dry, mixing just until moistened.","Fold in the cranberries.","Spoon into the prepared muffin pan.","Bake 20 minutes, or until golden brown.","Cool on a wire rack."],
+  notes:null, status:"complete" },
+
+{ id:20, title:"Apple Pie Dip & Cinnamon-Sugar Tortilla Chips", categories:["Desserts","Hors d'oeuvres"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"4-6"},
+  source:"The Peach Kitchen",
+  ingredients:["Dip: 2 cups peeled, cored and diced apple","Dip: 2 tbsp fresh lemon (or calamansi) juice","Dip: 3 tbsp brown sugar","Dip: ¼ tsp cinnamon","Dip: 1 tbsp cornstarch dissolved in 1 tsp water","Chips: 5 (6-inch) wheat tortillas","Chips: 2 tablespoons butter, melted","Chips: ½ teaspoon cinnamon","Chips: 1½ tablespoons sugar"],
+  instructions:["Cook the dip on the stove-top or in the microwave: combine all the dip ingredients except the cornstarch mixture in a small microwave-safe bowl.","Heat for a few minutes until boiling and the apple has released its juice.","Add the cornstarch-water mixture to the sauce.","Return to the microwave or stove-top until boiling and thickened.","Set aside — serve warm or chilled, whichever you prefer.","For the chips: put the tortillas in a baking pan and cut into the desired size (wedges).","Brush the tortillas with the melted butter.","Sprinkle with cinnamon and sugar, and bake at 410°F until golden brown, about 5-8 minutes.","Let cool before serving with the Apple Pie Dip."],
+  notes:null, status:"complete" },
+
+{ id:21, title:"Gina's Butter Cream Icing", categories:["Extras"],
+  meta:{},
+  source:null,
+  ingredients:["8 Tablespoons (1 stick) butter, at room temperature","3 cups powdered sugar","3 to 4 tablespoons milk","1 teaspoon vanilla"],
+  instructions:["Cream the butter, then add the powdered sugar, vanilla and milk until the consistency is light and fluffy. (Stick a knife in it and pull up — if it curls over, it's good.)","To make it chocolate, add ½ cup unsweetened cocoa powder.","You might need a little more milk to make it smooth."],
+  notes:"Named \"Gina's\" on the card — probably a friend or family member who shared it.", status:"complete" },
+
+{ id:22, title:"Cherry Pie Filling Bread", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{yield:"2 loaves"},
+  source:"Marie, via Food.com",
+  ingredients:["1½ cups oil","3 eggs","1 teaspoon vanilla extract","3 cups flour","2 cups sugar","1 teaspoon baking soda","1 teaspoon salt","1 teaspoon cinnamon","1 (20 ounce) can cherry pie filling","1½ cups chopped pecans"],
+  instructions:["Beat together the oil, eggs, and vanilla.","Sift the dry ingredients together and add to the egg mixture.","Stir in the cherry pie filling and nuts by hand.","Pour into 2 greased and floured loaf pans.","Bake at 350° for 50 minutes to 1 hour."],
+  notes:null, status:"complete" },
+
+{ id:23, title:"Chocolate Croissant Breakfast Bake", categories:["Breakfast","Desserts"],
+  meta:{},
+  source:"plainchicken.com",
+  ingredients:["1 (10-13 oz) package mini croissants, chopped","2 (8 oz) packages cream cheese, softened","1⅓ cup sugar","4 eggs","2 tsp vanilla","2 cups milk","2 cups semi-sweet chocolate chips"],
+  instructions:["Preheat oven to 350 degrees. Lightly spray a 9x13-inch pan with cooking spray.","Place croissant pieces in the pan. Sprinkle with chocolate chips.","Beat the cream cheese, sugar, eggs and vanilla until well blended. Add the milk and mix until combined. Pour evenly over the croissant pieces.","Let stand 20 minutes, or cover and refrigerate overnight.","Bake uncovered 35 to 40 minutes, until set in the center. Serve warm."],
+  notes:null, status:"complete" },
+
+{ id:24, title:"Scoop Of Heaven Trifle", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{},
+  source:"inspirationalmomma.com",
+  ingredients:["1 box Devil's Food cake mix (prepared per box directions)","1 can sweetened condensed milk","16 oz whipped cream","22 oz caramel syrup","8 oz Heath English Toffee Bits","1 King-Sized Heath bar (optional)"],
+  instructions:["Prepare the Devil's Food cake according to box directions.","While the cake is still warm, cut it into small squares, leaving it in the pan.","Pour the sweetened condensed milk evenly over the cake, letting it soak in as it cools.","Once the cake has cooled, spread ⅓ of it in the bottom of the trifle bowl.","Cover with ⅓ of the whipped cream, caramel, and toffee bits.","Repeat to build two more layers the same way.","Finish with crushed Heath bar on top, if using.","Refrigerate at least 4 hours before serving; store in the refrigerator."],
+  notes:null, status:"complete" },
+
+{ id:25, title:"Pioneer Woman's Blackberry Cobbler", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{yield:"6-8 servings"},
+  source:"Completely Delicious (recipe from The Pioneer Woman)",
+  ingredients:["½ cup (113g) unsalted butter, melted and cooled","1¼ cups + 2 tablespoons (275g) granulated sugar, divided","1 cup (120g) all-purpose flour","1½ teaspoon baking powder","½ teaspoon salt","1 cup (225ml) whole milk","3 cups (430g) blackberries, fresh or frozen","Vanilla ice cream or whipped cream, for serving (optional)"],
+  instructions:["Preheat oven to 350°F and grease a 9-inch round baking dish with butter or nonstick spray.","In a medium bowl, stir together 1 cup of the sugar, the flour, baking powder, and salt. Add the milk and butter and whisk until smooth.","Pour the batter into the dish. Scatter the blackberries over the top, then sprinkle ¼ cup of sugar over everything.","Bake until the edges are golden and crispy, 50-60 minutes. When about 10 minutes remain (topping just turning golden), sprinkle with the remaining 2 tablespoons of sugar.","Serve warm with whipped cream or ice cream, if desired."],
+  notes:"Ree's famous blackberry cobbler is so easy and so delicious!", status:"complete" },
+
+{ id:26, title:"Glazed Lemon Cranberry Muffins", categories:["Breakfast"],
+  meta:{},
+  source:"Food Fanatic",
+  ingredients:["Muffins: 1 cup fresh cranberries, quartered","Muffins: 1 tablespoon lemon zest (from 1 lemon)","Muffins: ½ cup granulated sugar, plus 1 tablespoon","Muffins: 2½ cups all-purpose flour","Muffins: 2½ teaspoons baking powder","Muffins: 1 teaspoon salt","Muffins: 2 eggs","Muffins: 4 tablespoons unsalted butter, melted and cooled","Muffins: ¼ cup canola oil","Muffins: 1 cup milk","Muffins: 1½ teaspoons pure vanilla extract","Glaze: 1 cup powdered sugar","Glaze: 2 tablespoons lemon juice (from 1 lemon)"],
+  instructions:["Preheat oven to 425°F. Lightly spray a 12-cup muffin tin with non-stick spray, or line with paper liners.","Toss the cranberries and lemon zest with 1 tablespoon of the granulated sugar in a small bowl. Set aside.","In a large bowl, whisk together the flour, baking powder and salt. In another bowl, whisk the remaining ½ cup sugar, eggs, melted butter and oil until combined. Add the milk and vanilla and whisk until just combined. Stir into the flour mixture until just combined, then fold in the cranberries.","Divide the batter between the 12 muffin cups.","Bake 5 minutes, then lower the oven to 350°F and continue baking 14-17 minutes, until a toothpick comes out clean. Remove to a wire rack to cool completely.","Whisk the powdered sugar and lemon juice together until smooth, and drizzle over the cooled muffins."],
+  notes:"I've also made these with half whole wheat flour, with good results.", status:"complete" },
+
+{ id:27, title:"Cream Cheese Fruit Dip", categories:["Desserts","Hors d'oeuvres"],
+  meta:{},
+  source:"The Rehomesteaders",
+  ingredients:["8 oz cream cheese, softened","1 cup powdered sugar","12 oz whipped topping, thawed","1 teaspoon vanilla"],
+  instructions:[],
+  notes:null, status:"incomplete", statusNote:"The scan only captured the ingredient list — the instructions weren't on this page. Based on the ingredients, it's almost certainly \"beat the cream cheese and powdered sugar until smooth, fold in the whipped topping and vanilla, and chill\" — but worth confirming against the original next time you have it." },
+
+{ id:28, title:"Best Ever Banana Pudding Pie", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{prep:"20 min", total:"20 min", servings:"8"},
+  source:"This Gal Cooks",
+  ingredients:["1 (9-inch) pinch pie crust, prepped, baked and cooled","2 cups chopped vanilla wafers","2 small bananas","1 (8 oz) tub Cool Whip, divided","1½ cups milk","1 (5.1 oz) box instant vanilla pudding","Juice from one lemon","Caramel sauce, for drizzling"],
+  instructions:["Slice the bananas thin and toss with the lemon juice — this keeps them from browning as fast as they normally would.","Prepare the filling: whisk together the milk and pudding mix. Mix in half of the Cool Whip, then 1 cup of the vanilla wafers, then the bananas. Scrape into the cooled crust and let set.","Top with the remaining Cool Whip using a rubber spatula. Sprinkle with the remaining vanilla wafers and drizzle with caramel sauce."],
+  notes:null, status:"complete" },
+
+{ id:29, title:"Grandmother's Buttermilk Cornbread", categories:["Sides","Breakfast"],
+  meta:{yield:"9 servings"},
+  source:"Lovetocook",
+  ingredients:["½ cup white sugar","½ cup butter","2 eggs","1 cup buttermilk","½ tsp baking soda","1 cup cornmeal","1 cup white or wheat flour","½ tsp salt"],
+  instructions:["Preheat oven to 375°F. Grease an 8 inch square pan.","Melt the butter in a large skillet. Remove from heat and stir in the sugar. Quickly add the eggs and beat until well blended. Combine the buttermilk with the baking soda and stir into the mixture. Stir in the cornmeal, flour, and salt until well blended with just a few lumps remaining. Pour batter into the prepared pan.","Bake 30 to 40 minutes, or until a toothpick inserted in the center comes out clean."],
+  notes:"Buttermilk substitution noted on the card: 1 Tbsp lemon juice or vinegar plus 1 cup of milk. Titled \"Grandmother's\" — this one's a treasured family recipe.", status:"complete" },
+
+{ id:30, title:"Angry Apple Bread", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{},
+  source:"Modern25, adapted from Gerald Norman's \"Beer Bread\" on Food.com",
+  ingredients:["3 cups flour, sifted","3 teaspoons baking powder (omit if using self-rising flour)","1 teaspoon salt (omit if using self-rising flour)","¼ cup sugar","1 (12 oz) bottle Angry Orchard Hard Cider (Crisp Apple)","¼ cup butter, melted"],
+  instructions:["Preheat oven to 375 degrees.","Sift the flour into a large bowl along with the remaining dry ingredients, making sure they're mixed well.","Add the Angry Orchard hard cider and stir until just blended.","Pour into a greased loaf pan and pour the melted butter right over the top."],
+  notes:null, status:"complete" },
+
+{ id:31, title:"Baked Cinnamon Apple Chips", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{},
+  source:"Sally's Baking Addiction",
+  ingredients:["3 apples (Granny Smith, Pink Lady, or Honey Crisp)","Ground cinnamon","Granulated sugar"],
+  instructions:["Preheat oven to 200°F. Line two large baking sheets with silicone baking mats.","Wash and thinly slice the apples. Spread in a single layer and sprinkle with cinnamon and sugar.","Bake 1 hour, flip the apples over, and bake another 1 to 1½ hours. Turn the oven off and let the apples sit inside as it cools, about 1 hour more. Some apples may only be chewy rather than fully crunchy after this — that's normal. Store at room temperature in an airtight container for up to 1 week."],
+  notes:"So addicting — and all you're eating is pure apples!", status:"complete" },
+
+{ id:32, title:"Twix Trifles", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{},
+  source:"Gimme Some Oven",
+  ingredients:["Trifle: Twix bars (used 3 packages), chopped into ¼\" pieces","Trifle: chocolate fudge sauce (homemade or store-bought)","Trifle: whipped cream (homemade or store-bought)","Trifle: salted caramel mousse (see below)","Mousse: ⅓ cup sugar","Mousse: 3 Tbsp water","Mousse: ⅓ cup heavy cream","Mousse: 1 tsp vanilla extract","Mousse: ¼ tsp sea salt (or more, to taste)","Mousse: 4 oz Philadelphia cream cheese","Mousse: 1 cup powdered sugar"],
+  instructions:["To make the trifle: in a trifle bowl or small glass, add a layer of chopped Twix bars. Pipe on a layer of the caramel mousse (a pastry bag, or a ziplock bag with the corner snipped, works well), then a layer of whipped cream. Top with more Twix bars and repeat the layers. Finish with a layer of whipped cream and a drizzle of chocolate fudge sauce. Refrigerate up to 8 hours, and serve.","To make the salted caramel mousse: stir the sugar and water together in a small saucepan over medium-high heat. Cook without stirring further until the mixture turns a dark amber color, about 6-7 minutes — watch closely, as it goes from clear to amber quickly.","Remove from heat and slowly whisk in the cream, a tablespoon or two at a time — it will bubble up, so be careful. Stir in the vanilla and salt, then set aside to cool to room temperature (or refrigerate to speed this up).","In a stand mixer, beat the cream cheese until very smooth. Add the cooled caramel and powdered sugar and beat until combined — if it's too thick, add a tablespoon or two of heavy cream. Increase to medium-high speed and beat about 2 more minutes, until light and fluffy."],
+  notes:"The handwriting/OCR on the caramel mousse method was a little hard to make out in a couple of spots — worth double-checking against the original card before you make it the first time.", status:"complete" },
+
+{ id:33, title:"Vanilla Crepes", categories:["Breakfast","Desserts"],
+  meta:{prep:"10 min", cook:"20 min", servings:"12"},
+  source:"Allrecipes.com — submitted by lelainem10",
+  ingredients:["1½ cups milk","3 egg yolks","2 tablespoons vanilla extract","1½ cups all-purpose flour","2 tablespoons sugar","½ teaspoon salt","5 tablespoons melted butter"],
+  instructions:["In a large bowl, mix together the milk, egg yolks, and vanilla. Stir in the flour, sugar, salt and melted butter until well blended.","Heat a crepe pan over medium heat until hot and coat with vegetable oil or cooking spray. Pour about ¼ cup batter into the pan and tip to spread it to the edges. When bubbles form on top and the edges are dry, flip and cook until lightly browned on the other side. Repeat with remaining batter.","Fill with your favorite fruit, cream, caramel, ice cream, or cheese to serve."],
+  notes:"There's a handwritten note in the margin of the original that just says \"ADD SUGAR\" — sounds like a tweak that was worth remembering!", status:"complete" },
+
+{ id:34, title:"Orange and White Chocolate Muffins", categories:["Breakfast"],
+  meta:{},
+  source:"bakedbree.com",
+  ingredients:["1⅔ cups flour","⅓ cup cornmeal","2 teaspoons baking powder","½ teaspoon baking soda","¾ cup sugar","1 egg","¾ cup milk","6 Tablespoons vegetable oil","1 orange (zest and juice)","1 cup white chocolate chips"],
+  instructions:["In a large bowl, whisk together the flour, cornmeal, baking powder, baking soda, and sugar.","In a measuring cup, mix together the oil, egg, milk, orange zest, and orange juice.","Pour the wet ingredients into the dry and mix until just combined — it will be lumpy, and that's okay.","Stir in the white chocolate chips.","Line a muffin tin with paper liners and divide the batter between the cups. Sprinkle the tops with any remaining chocolate chips.","Bake in a preheated 400°F oven for 20 minutes. Cool on a rack."],
+  notes:null, status:"complete" },
+
+{ id:35, title:"Strawberry Pizza", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{},
+  source:"YourHomeBasedMom",
+  ingredients:["Crust: 1 cup flour","Crust: ¼ cup powdered sugar","Crust: ½ cup butter","Filling: 1 (8 oz) cream cheese, room temperature","Filling: ½ teaspoon vanilla extract","Filling: ½ cup granulated sugar","Filling: ¼ teaspoon freshly squeezed lemon juice","Topping: 1 cup fresh strawberries, mashed","Topping: 4 tablespoons granulated sugar","Topping: 1 tablespoon cornstarch","Topping: 8-10 strawberries, sliced"],
+  instructions:["Crust: combine the flour, powdered sugar and butter. Form into a ball and press into a 14-inch ungreased pizza pan. Bake at 325°F for 15 minutes, then cool.","Filling: combine the cream cheese, vanilla, sugar and lemon juice, and spread on the cooled crust.","Topping: combine the mashed strawberries, sugar and cornstarch in a saucepan over medium heat. Simmer until thick and glossy, then cool. Spread over the cream cheese filling. Slice the fresh strawberries into rounds and arrange on top."],
+  notes:null, status:"complete" },
+
+{ id:36, title:"Banana Banana Bread", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{prep:"15 min", cook:"1 hr 5 min", total:"1 hr 20 min", servings:"12"},
+  source:"Allrecipes.com — submitted by Shelley Albeluhn",
+  ingredients:["2 cups all-purpose flour","1 teaspoon baking soda","¼ teaspoon salt","¾ cup brown sugar","2 eggs, beaten","½ cup butter","2⅓ cups mashed overripe bananas"],
+  instructions:["Preheat oven to 350°F. Lightly grease a 9x5 inch loaf pan.","In a large bowl, combine the flour, baking soda and salt. In a separate bowl, cream together the butter and brown sugar until well blended. Stir in the eggs and mashed bananas. Stir the banana mixture into the flour mixture just until moistened. Pour into the prepared pan.","Bake 60 to 65 minutes, until a toothpick inserted in the center comes out clean. Let cool in the pan 10 minutes, then turn out onto a wire rack."],
+  notes:"\"Why compromise the banana flavor? This banana bread is moist and delicious with loads of banana flavor — friends and family say it's by far the best, and it's wonderful toasted!\"", status:"complete" },
+
+{ id:37, title:"Brownie Crackle Cookies", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{},
+  source:null,
+  ingredients:["1 box Chewy Fudge Brownie Mix (family size, 9x13)","1 cup flour","1 egg","½ cup water","¼ cup oil","1 cup milk chocolate chips"],
+  instructions:["In a mixing bowl, add all ingredients together and blend well.","Chill for about 30 minutes.","Using a tablespoon, scoop out dough and shape into balls.","Roll in powdered sugar.","Place on a parchment-lined cookie sheet.","Bake at 350°F for 8-10 minutes."],
+  notes:"\"These cookies couldn't be any easier.\"", status:"complete" },
+
+{ id:38, title:"Banana Muffins With Crumbly Brown Sugar And Cinnamon Tops", categories:["Breakfast"],
+  meta:{total:"20 min", servings:"12"},
+  source:null,
+  ingredients:["1½ cups flour","1 teaspoon baking soda","1 teaspoon baking powder","½ teaspoon salt","3 bananas, mashed","¾ cup sugar","1 egg, lightly beaten","⅓ cup melted butter","Streusel: ⅓ cup brown sugar","Streusel: 2 tablespoons flour","Streusel: ⅛ teaspoon cinnamon","Streusel: 1 tablespoon butter"],
+  instructions:["Preheat oven to 375°F and grease a muffin pan if you're not using liners.","Mix together 1½ cups flour, baking soda, baking powder, and salt. In another bowl, mix together the bananas, sugar, egg and melted butter, tempering the mixture slowly so the egg doesn't cook.","Pour the banana mixture into the dry ingredients and mix until just moistened. Spoon into muffin cups.","In another bowl, mix the brown sugar, 2 tablespoons flour and cinnamon. Cut in the butter until it resembles a coarse meal, and sprinkle generously on top of the muffin batter.","Bake 18-20 minutes, or until a toothpick inserted in the middle comes out clean."],
+  notes:null, status:"complete" },
+
+{ id:39, title:"Easy Puff Pastry Cheese Twists", categories:["Hors d'oeuvres","Sides"],
+  meta:{prep:"10 min", cook:"15 min", total:"25 min", yield:"12"},
+  source:"lazyassmeals.com",
+  ingredients:["1 sheet puff pastry","⅓ cup shredded cheese","¼ cup parmesan","2 tsp garlic","1 tsp oregano","1 large egg, beaten","½ tsp salt"],
+  instructions:["Preheat oven to 430°F (220°C).","Mix together the shredded cheese, parmesan, garlic and oregano.","Brush the beaten egg across the sheet of puff pastry.","Place the cheese mix over half of the pastry sheet.","Fold the pastry in half and brush with more beaten egg.","Place the rest of the cheese mix over the other half.","Cut the pastry into 1cm (½ inch) wide strips.","Twist the strips slightly and place onto a baking-paper-lined tray.","Lightly brush the twists with egg.","Repeat until all strips are done.","Bake about 15 minutes, or until golden brown.","Remove and allow to cool.","Serve and enjoy."],
+  notes:null, status:"complete" },
+
+{ id:40, title:"7 Days to Skinny Jeans Smoothie Knock-Off", categories:["Drinks","Breakfast"],
+  meta:{},
+  source:"Suburban Epicurean, riffing on Lauren Conrad's smoothie",
+  ingredients:["1 cup ice","½ cup fresh strawberries","½ cup vanilla low-fat yogurt","1 banana","½ cup old-fashioned rolled oats","1 Tbsp honey"],
+  instructions:["Place the ice and berries in the blender first, then add all other ingredients and blend until smooth.","Pour into a tall glass and enjoy with a fat straw."],
+  notes:null, status:"complete" },
+
+{ id:41, title:"No-Bake Peanut Butter Corn Flake Bars", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{yield:"15 bars"},
+  source:"Six Sisters' Stuff",
+  ingredients:["1 cup crunchy peanut butter","½ cup granulated sugar","½ cup white corn syrup","3 cups corn flakes, crushed","2 cups milk chocolate chips"],
+  instructions:["Heat the peanut butter, sugar and corn syrup in a saucepan over medium heat until melted.","Remove from heat and stir in the crushed corn flakes. Press into a greased 8x11 inch pan.","Melt the chocolate chips in a microwave-safe bowl in 30-second increments until melted. Spread smoothly over the top and let cool until firm."],
+  notes:"There's a handwritten note in the corner of this one that I couldn't make out clearly in the scan — worth a look at the original if you'd like it added in.", status:"complete" },
+
+{ id:42, title:"Cake Batter Rice Krispie Cupcakes", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{yield:"24 mini cupcakes"},
+  source:"\"Baked from a Box\"",
+  ingredients:["Treats: 6 Tbsp margarine (¾ of a stick)","Treats: ¾ cup yellow cake mix","Treats: ½ tsp vanilla extract","Treats: 3 cups Rice Krispies","Treats: ½ of a 10 oz bag of marshmallows (5 oz)","Treats: 1 Tbsp sprinkles","Frosting: ½ cup margarine (1 stick), room temperature","Frosting: 2 cups confectioners' sugar","Frosting: 2 tsp vanilla","Frosting: 1 tsp almond milk"],
+  instructions:["Melt the margarine in the microwave (about 45 seconds). Mix in the marshmallows and return to the microwave in 30-second intervals, stirring between, until melted. Add the cake mix and vanilla and combine, then fold in the sprinkles and Rice Krispies with a spatula.","Fill each well-greased muffin cup with the Rice Krispie mixture and press in gently with the back of a spoon. Cool 30 minutes in the refrigerator.","For the frosting, cream the margarine in a stand mixer, then slowly add the confectioners' sugar until combined. Mix in the vanilla, almond milk, and food coloring if desired.","Remove the Rice Krispie cupcakes from the tin with a knife.","Frost and top with sprinkles."],
+  notes:"Regular butter and milk work fine too. For a 9x13 pan, double the recipe. Would also be good with a marshmallow cream frosting instead.", status:"complete" },
+
+{ id:43, title:"Peach Dumplings", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{yield:"12", prep:"15 min", cook:"35 min", total:"50 min"},
+  source:"OMG Chocolate Desserts",
+  ingredients:["1½ (8 oz) cans crescent rolls","1 stick unsalted butter","¾ cup brown sugar","1 teaspoon vanilla","1-2 teaspoon cinnamon","1 teaspoon lemon juice","1 cup orange soda","2-3 fresh peaches"],
+  instructions:["Butter an 8x8 inch baking dish. Preheat oven to 350°F.","Peel the peaches and cut each into 4-6 slices (smaller peaches into 4, larger into 6).","Roll each peach slice up in a crescent roll and place in the buttered dish.","Melt the butter and stir in the brown sugar, cinnamon, lemon juice and vanilla. Once thickened, remove from heat and pour over the dumplings.","Pour the orange soda around the edges of the pan, not directly over the rolls.","Bake 30-40 minutes, until golden brown.","Sprinkle with more cinnamon-sugar on top if you like.","Serve warm."],
+  notes:"\"This Crescent Roll Peach Dumplings recipe is one of the best Southern food dessert recipes.\"", status:"complete" },
+
+{ id:44, title:"Caramel Apple Cake", categories:["Desserts","Holidays"],
+  subcategories:{"Desserts":["Cakes, Pies & Trifles"], "Holidays":["Thanksgiving"]},
+  meta:{},
+  source:"The Charm of Home",
+  ingredients:["2½ cups sugar","1½ cups vegetable oil","3 cups all-purpose flour","2 teaspoons vanilla","1 cup chopped walnuts (optional — often omitted)","2½ cups apples, canned or fresh, diced","3 eggs"],
+  instructions:["Preheat oven to 350°F. Cream together the sugar, eggs, and oil. Add the flour and mix until well blended. Add the vanilla, nuts, and diced apples.","Spread into a lightly greased and floured 13x9-inch baking dish. Bake 45 to 60 minutes, until a toothpick inserted in the center comes out clean.","When done, punch holes in the cake with a knife and pour the caramel topping over it."],
+  notes:"Adapted from Paula Deen's \"The Lady and Sons\" cookbook — no leavening agent needed, and it's a tried-and-tested favorite for fall potlucks. Tagged Thanksgiving for the fall carry-in note on the card.", status:"incomplete", statusNote:"The scan cuts off right after the \"Caramel Topping:\" header — the topping ingredients and instructions (probably the best part!) weren't captured on this page." },
+
+{ id:45, title:"Buttermilk Banana Bread", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{yield:"2 loaves", prep:"10 min", cook:"1 hr"},
+  source:"Kitchen Confidante",
+  ingredients:["3 cups flour","½ teaspoon salt","1½ teaspoons baking powder","1½ teaspoons baking soda","½ cup chopped pecans (optional)","2 cups sugar","½ cup unsalted butter","1 cup buttermilk (or substitute 1 cup milk with the juice of one lemon)","2 eggs","5-6 very ripe bananas"],
+  instructions:["Preheat oven to 300°F. Prepare two loaf pans by buttering and lining with parchment paper.","Sift or whisk the flour, salt, baking powder and baking soda; add the pecans if using, and set aside. In a separate bowl, cream the sugar and butter. Mix in the eggs one at a time, then add the bananas. Add the dry ingredients and buttermilk alternately, ending with the dry ingredients, being careful not to overmix.","Bake in the buttered loaf pans for 1 hour, or until a toothpick comes out clean."],
+  notes:null, status:"complete" },
+
+{ id:46, title:"Glazed Apple Cinnamon Oatmeal Bread", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{yield:"1 loaf"},
+  source:"Lovely Little Kitchen",
+  ingredients:["2 cups all-purpose flour","1 cup old-fashioned oats","¼ teaspoon salt","2 teaspoons baking powder","2 teaspoons cinnamon","1 cup granulated sugar","¾ cup vegetable oil","½ cup plain nonfat Greek yogurt","1 cup applesauce (homemade or chunky style is best)","½ teaspoon vanilla extract","2 eggs, beaten","Glaze: 1 cup powdered sugar (add more if needed to thicken)","Glaze: ¼ cup applesauce"],
+  instructions:["Preheat oven to 350°F and grease a loaf pan (a 9.25 x 5.25 x 2.75 inch metal nonstick pan works well). Set aside.","In a large bowl, mix by hand the flour, oats, salt, cinnamon, and baking powder. Set aside.","In another bowl, mix the sugar, oil, eggs, applesauce, yogurt, and vanilla, then stir into the dry ingredients just until combined.","Scoop the batter into the loaf pan and bake 45-48 minutes, until a toothpick inserted in the center comes out clean.","Whisk together the powdered sugar and applesauce for the glaze.","When the bread has cooled just a bit, pour the glaze over the top — it will settle into the cracks and keep the bread moist, and stay slightly sticky as it sets."],
+  notes:null, status:"complete" },
+
+{ id:47, title:"Buttermilk Banana Bread (second copy)", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{yield:"2 loaves"},
+  source:"Kitchen Confidante",
+  ingredients:["3 cups flour","½ teaspoon salt","1¼ teaspoons baking powder","1½ teaspoons baking soda","⅓ cup chopped pecans (optional)","2 cups sugar","½ cup unsalted butter","1 cup buttermilk (or substitute 1 cup milk with the juice of one lemon)","2 eggs","5-6 very ripe bananas"],
+  instructions:["Preheat oven to 300°F. Prepare two loaf pans by buttering and lining with parchment paper.","Sift or whisk the flour, salt, baking powder and baking soda; add the pecans if using, and set aside. In a separate bowl, cream the sugar and butter. Mix in the eggs one at a time, then add the bananas. Add the dry ingredients and buttermilk alternately, ending with the dry ingredients, being careful not to overmix.","Bake in the buttered loaf pans for 1 hour, or until a toothpick comes out clean."],
+  notes:"This is a near-duplicate of the other Buttermilk Banana Bread — the pecan amount and baking powder measurement differ very slightly. Kept as its own card since it was scanned separately, but you may want to just keep one.", status:"complete" },
+
+{ id:48, title:"Cinnamon Roll Pancakes", categories:["Breakfast"],
+  meta:{yield:"8 four-inch pancakes", cook:"25 min"},
+  source:"RecipeGirl.com",
+  ingredients:["Filling: 4 tablespoons (½ stick) unsalted butter, just melted (not boiling)","Filling: ¼ cup + 2 tablespoons packed light brown sugar","Filling: ½ tablespoon ground cinnamon","Glaze: 4 tablespoons (½ stick) unsalted butter","Glaze: 2 oz cream cheese, at room temperature","Glaze: ¾ cup powdered sugar","Glaze: ½ teaspoon vanilla extract","Pancakes: 1 cup all-purpose flour","Pancakes: 2 teaspoons baking powder","Pancakes: ½ teaspoon salt","Pancakes: 1 cup milk","Pancakes: 1 large egg, lightly beaten","Pancakes: 1 tablespoon canola or vegetable oil"],
+  instructions:["Prepare the cinnamon filling: stir together the butter, brown sugar and cinnamon in a medium bowl. Scoop into a quart-sized zip baggie and set aside.","Prepare the glaze: melt the butter over low heat (not boiling). Turn off the heat and whisk in the powdered sugar until almost smooth. Whisk in the cream cheese and vanilla extract. Set aside while you make the pancakes.","Prepare the pancake batter: whisk together the flour, baking powder and salt. Whisk in the milk, egg and oil, just until moistened — a few small lumps are fine.","Cook the pancakes: heat a large nonstick skillet over medium heat and spray with nonstick spray. Scoop the batter into the pan (about ⅓ cup per pancake). Snip the corner of the cinnamon filling baggie and swirl a spiral of filling onto the batter. Reduce heat to medium-low. Cook 2-3 minutes, until bubbles form and the bottom is golden, then flip carefully with a wide spatula and cook another 2-3 minutes until golden on the other side. Wipe out the pan between pancakes and repeat. Re-warm the glaze briefly if needed, and serve pancakes drizzled with the glaze."],
+  notes:"Tips from the card: use a boxed pancake mix as the base if you'd like. Before swirling the filling, give the baggie a good stir first — it should be about the texture of toothpaste (leave it at room temp a few minutes if it's too runny to swirl cleanly). Keep the heat low so the pancakes don't cook too fast, and use a wide spatula so the filling doesn't spill when you flip.", status:"complete" },
+
+{ id:49, title:"Mini Caramel Rolls", categories:["Breakfast"],
+  meta:{servings:"12", prep:"20 min", cook:"15 min"},
+  source:"Taste of Home — recipe by Kayla Wiegand, Congerville, Illinois",
+  ingredients:["⅓ cup packed brown sugar","⅓ cup butter, cubed","2 tablespoons light corn syrup","1½ teaspoons 2% milk","1 tube (8 oz) refrigerated crescent rolls","2 teaspoons sugar","½ teaspoon ground cinnamon"],
+  instructions:["In a small saucepan, combine the brown sugar, butter, corn syrup and milk. Cook and stir over medium heat until the butter is melted and sugar dissolved. Pour into a greased 9-inch pie plate and set aside.","Separate the crescent dough into four rectangles, gently pressing the perforations to seal. Combine the sugar and cinnamon in a small bowl and sprinkle evenly over the rectangles. Roll up jelly-roll style, starting from a long side, and pinch the seams to seal.","Cut each roll into nine slices and place cut-side down in the prepared pie plate. Bake at 375°F for 15-18 minutes, until golden brown. Cool in the pie plate for 1 minute before inverting onto a serving plate."],
+  notes:"\"Here's the perfect warm treat for pajama-clad family mornings. These ooey-gooey baked rolls come together in moments — thanks to a tube of refrigerated crescent rolls — and disappear just as quickly.\"", status:"complete" },
+
+{ id:50, title:"Creamy Roasted Tomato & Garlic Sauce", categories:["Entrees","Extras"],
+  meta:{servings:"4-6", prep:"10 min", cook:"45 min"},
+  source:null,
+  ingredients:["20 Roma tomatoes, cut in half lengthwise","10 whole cloves garlic, peeled","2-3 tbsp olive oil","1 tsp Italian seasoning","1 tsp kosher salt (or to taste)","½ tsp freshly cracked black pepper","1 tsp tomato paste","¼ cup chicken stock","¼ cup heavy cream","Reserved pasta water, as needed"],
+  instructions:["Preheat your oven to 400°F (200°C).","Arrange the cut tomato halves and whole garlic cloves on a rimmed baking sheet in a single layer.","Drizzle generously with olive oil and toss lightly so the garlic and tomatoes are evenly coated. Position the tomatoes cut-side down.","Roast 30 to 40 minutes, until the tomatoes collapse, skins pucker/char slightly, and the garlic is soft and golden.","Carefully transfer the hot tomatoes, garlic cloves, and all roasted juices from the pan into a blender.","Add the Italian seasoning, salt, and black pepper.","Pulse until you reach your desired texture — keep it a bit chunky, or process longer for a smooth finish.","Pour the blended tomato mixture into a saucepan over medium heat and bring to a gentle simmer.","Whisk in the tomato paste, chicken stock, and heavy cream.","Reduce heat to low and simmer 3 to 5 minutes so the flavors marry.","Toss in cooked pasta, adding reserved warm pasta water a splash at a time until the sauce reaches your perfect consistency."],
+  notes:"Pro-tips from the card: you don't need to peel the tomatoes before blending — roasting softens the skins so completely they blend smoothly into the sauce, adding rich flavor and texture. If the garlic cloves are small, tuck them underneath the tomato halves so they roast in the tomato juices without burning in the dry heat.", status:"complete" },
+
+{ id:51, title:"Cheesy Crockpot Chicken", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{servings:"4", total:"6-8 hr"},
+  source:"Web page (recipe by unknown)",
+  ingredients:["2 pounds boneless, skinless chicken breasts","2 cans condensed cream of chicken soup","1 can condensed cheddar cheese soup","¼ teaspoon garlic powder"],
+  instructions:["Place chicken breasts in the crockpot.","Mix the undiluted soups together with the garlic powder and pour over chicken.","Cover and cook on low 6 to 8 hours, until chicken is tender."],
+  notes:null, status:"complete" },
+
+{ id:52, title:"Grilled Chicken Monterey", categories:["Entrees"], subcategories:{"Entrees":["Chicken","Grill/Smoke"]},
+  meta:{servings:"4", prep:"25 min"},
+  source:"Publix recipe card #23",
+  ingredients:["4 Publix boneless, skinless chicken breasts","4 slices jalapeño Monterey Jack cheese (or plain)","2 Tbsp olive oil","½ cup diced onion","6 plum tomatoes (1 cup), seeded and diced","2 Tbsp chopped cilantro","¼ tsp each salt and pepper"],
+  instructions:[],
+  notes:null, status:"incomplete", statusNote:"The photo of this card shows only the ingredients — no directions appear on it. They may be on the back of the card or on another card. Judging by the ingredients, the chicken is grilled and topped with the cheese and a fresh tomato-onion-cilantro mixture." },
+
+{ id:53, title:"Crockpot Chicken Cordon Bleu", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{servings:"4", total:"4 hr 15 min"},
+  source:"Web page (recipe by unknown)",
+  ingredients:["4-6 chicken breasts (pounded out thin)","4-6 pieces of ham","4-6 slices of Swiss cheese","1 can cream of mushroom soup (can use any cream soup)","¼ cup milk"],
+  instructions:["Put ham and cheese on chicken.","Roll up and secure with a toothpick.","Place chicken in crockpot so it looks like a triangle.","Layer the rest on top.","Mix soup and milk.","Pour over top of chicken.","Cover and cook on low for 4 hours or until chicken is no longer pink.","Serve over noodles with the sauce it makes."],
+  notes:null, status:"complete" },
+
+{ id:54, title:"Ranch Chicken", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{},
+  source:null,
+  ingredients:["3 boneless, skinless chicken breasts","½ pkg Hidden Valley dry Ranch dressing","3 slices bacon","1 cup shredded cheddar"],
+  instructions:["Put chicken in bottom of casserole dish.","Sprinkle dry dressing on top.","Lay bacon across and top with cheese.","Cover with foil.","Bake at 350° for 45 minutes.","Remove foil and bake an additional 15 minutes."],
+  notes:"Handwritten at the bottom of the card: \"Needs some type of sauce!\"", status:"complete" },
+
+{ id:55, title:"Daddy's Pancakes", categories:["Breakfast"],
+  meta:{servings:"4"},
+  source:"From the kitchen of Daddy",
+  ingredients:["2 cups flour","1¾ regular cream (the card doesn't say the unit)","¼ cup Italian Sweet Cream (coffee creamer)","2 tsp salt","2 eggs","1 tbsp baking powder","1 tsp baking soda"],
+  instructions:[],
+  notes:null, status:"incomplete", statusNote:"The card lists only the ingredients — no directions were written down. A few details are also unclear on the original: the first word of the title is scribbled out, the unit for the regular cream isn't written, and 2 tsp of salt looks like a lot, so it's worth a quick check against the card." },
+
+{ id:56, title:"Baked Mashed Potatoes", categories:["Sides","Holidays"], subcategories:{"Holidays":["Christmas","Thanksgiving"]},
+  meta:{servings:"12", prep:"20 min", cook:"1 hr 15 min", total:"1 hr 35 min"},
+  source:"Allrecipes.com — submitted by Nancy F.",
+  ingredients:["5 pounds Yukon Gold potatoes, peeled and cubed","½ cup butter","¼ cup milk","1 (8 ounce) package cream cheese, softened","1 onion, grated","1 egg","salt and pepper to taste"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C).","Bring a large pot of lightly salted water to a boil. Add potatoes, and cook until tender but firm, about 15 minutes; drain.","In a large bowl, mash potatoes with the butter and milk. With a hand mixer, beat in cream cheese and onion. In a small bowl, beat the egg with a little bit of the mashed potatoes. Stir into potatoes, and season with salt and pepper. Transfer to a 2 quart casserole dish.","Bake 1 hour in the preheated oven, or until puffy and lightly browned."],
+  notes:"\"Mashed potatoes that are lighter and fluffier. Cream cheese gives them a richer flavor. Can be made ahead of time!\" Featured in the Allrecipes Tried & True Thanksgiving & Christmas cookbook.", status:"complete" },
+
+{ id:57, title:"Crustless Spinach Quiche", categories:["Breakfast","Entrees"],
+  meta:{servings:"6", prep:"20 min", cook:"30 min", total:"50 min"},
+  source:"Allrecipes.com — submitted by ANY14TNS",
+  ingredients:["1 tablespoon vegetable oil","1 onion, chopped","1 (10 ounce) package frozen chopped spinach, thawed and drained","5 eggs, beaten","3 cups shredded Muenster cheese","¼ teaspoon salt","⅛ teaspoon ground black pepper"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Lightly grease a 9 inch pie pan.","Heat oil in a large skillet over medium-high heat. Add onions and cook, stirring occasionally, until onions are soft. Stir in spinach and continue cooking until excess moisture has evaporated.","In a large bowl, combine eggs, cheese, salt and pepper. Add spinach mixture and stir to blend. Scoop into prepared pie pan.","Bake in preheated oven until eggs have set, about 30 minutes. Let cool for 10 minutes before serving."],
+  notes:"\"An easy to make spinach quiche with eggs, onion and plenty of Muenster cheese.\"", status:"complete" },
+
+{ id:58, title:"Sauteed Asparagus with Melted Gorgonzola and Pine Nuts", categories:["Sides"],
+  meta:{servings:"4"},
+  source:"Recipe created by Kalyn",
+  ingredients:["1 pound fresh asparagus (thin spears preferred for this cooking method)","1 T olive oil (or slightly more, depending on your pan)","4 large cloves garlic, sliced","⅓ cup crumbled Gorgonzola","3 T toasted pine nuts"],
+  instructions:["Snap off a piece of asparagus to see where to cut off the tough ends, then trim all asparagus to that length and cut into pieces about 2 inches long. (If you don't have thin spears, peel the lower part of each spear with a vegetable peeler.)","Put olive oil into a large frying pan, turn heat to medium, add garlic and saute about 1 minute, or until you start to smell garlic and the cloves are barely starting to get some color. (This technique is called \"seasoning the oil\" in Chinese cooking. Do not let it brown or it will make your oil taste bitter rather than delightfully garlicky.) Take pan off the heat and remove garlic and discard.","Put pan back on heat, add asparagus, and saute about 5 minutes, turning frequently, until asparagus is barely starting to soften and brown slightly. Timing will depend completely on how hot your stove burner is, but 5 minutes exactly was perfect.","While asparagus cooks, toast pine nuts: put a small frying pan on the burner and turn heat to high. Add pine nuts to the dry pan and toast about 2 minutes, or until barely turning brown, shaking the pan frequently.","When asparagus is done, turn off heat and pour Gorgonzola over asparagus in pan. Let sit one minute, until about half of the cheese is starting to melt and the rest is still in firm pieces. Plate asparagus and sprinkle pine nuts over. Serve hot. You can season with salt and fresh ground black pepper if desired, but the author didn't think it needed it."],
+  notes:null, status:"complete" },
+
+{ id:59, title:"Reese's Peanut Butter and Milk Chocolate Chip Brownie Bars", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{servings:"24", prep:"15 min", cook:"20 min", total:"2 hr 35 min"},
+  source:"Allrecipes.com — submitted by HersheysKitchens.com",
+  ingredients:["6 tablespoons butter or margarine, melted","1¼ cups sugar","2 teaspoons vanilla extract, divided","3 eggs, divided","1 cup all-purpose flour","2 tablespoons all-purpose flour","⅓ cup Hershey's cocoa powder","½ teaspoon baking powder","½ teaspoon salt","1 (14 ounce) can sweetened condensed milk (not evaporated milk)","½ cup Reese's creamy peanut butter","1 (11 ounce) package Reese's Peanut Butter and Milk Chocolate Chips, divided","¾ teaspoon shortening"],
+  instructions:["Heat oven to 350 degrees F. Grease 13x9x2-inch baking pan.","Stir together butter, sugar and 1 teaspoon vanilla in large bowl. Add 2 eggs; stir until blended. Stir together flour, cocoa, baking powder and salt. Add to egg mixture, stirring until blended. Spread in prepared pan. Bake 20 minutes.","Meanwhile, stir together sweetened condensed milk, peanut butter, remaining egg and remaining 1 teaspoon vanilla extract. Pour evenly over hot brownie. Set aside 2 tablespoons chips; sprinkle remaining chips over peanut butter mixture. Return to oven; continue baking 20 to 25 minutes or until peanut butter layer is set and edges begin to brown. Cool completely in pan on wire rack.","Place reserved chips and shortening in small microwave-safe bowl. Microwave at HIGH (100%) 30 seconds; stir. If necessary, microwave at HIGH an additional 15 seconds at a time, stirring after each heating, until chips are melted and mixture is smooth when stirred. Drizzle over top of bars. When drizzle is firm, cut into bars. Store loosely covered at room temperature."],
+  notes:"\"Traditional brownies take on a new dimension when topped with a light and creamy layer of Reese's Peanut Butter & Milk Chocolate Chip-infused peanut butter mixture. Top with nuts or melted baking chips for even more flavor!\" Rated 5 out of 5 by 59 members.", status:"complete" },
+
+{ id:60, title:"Cherry Fluff", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{},
+  source:null,
+  ingredients:["1 can cherry or strawberry pie filling","1 can Eagle Brand condensed milk","1 (16 oz) can crushed pineapple, drained well","8 or 12 oz Cool Whip"],
+  instructions:["Combine the pie filling, condensed milk and drained pineapple.","Fold in 8 or 12 oz of Cool Whip and chill."],
+  notes:null, status:"complete" },
+
+{ id:61, title:"Buckeye Balls II", categories:["Desserts","Holidays"], subcategories:{"Desserts":["Cookies & Bars"], "Holidays":["Christmas","Thanksgiving"]},
+  meta:{servings:"30", prep:"45 min", cook:"10 min", total:"1 hr 25 min"},
+  source:"Allrecipes.com — submitted by Allison O'Brien",
+  ingredients:["1½ cups creamy peanut butter","½ cup butter, softened","1 teaspoon vanilla extract","4 cups sifted confectioners' sugar","6 ounces semi-sweet chocolate chips","2 tablespoons shortening"],
+  instructions:["Line a baking sheet with waxed paper; set aside.","In a medium bowl, mix peanut butter, butter, vanilla, and confectioners' sugar with hands to form a smooth stiff dough. Shape into balls using 2 teaspoons of dough for each ball. Place on prepared pan, and refrigerate.","Melt shortening and chocolate together in a metal bowl over a pan of lightly simmering water. Stir occasionally until smooth, and remove from heat.","Remove balls from refrigerator. Insert a wooden toothpick into a ball, and dip into melted chocolate. Return to wax paper, chocolate side down, and remove toothpick. Repeat with remaining balls. Refrigerate for 30 minutes to set."],
+  notes:"\"These are chocolate-covered balls of peanut butter and confectioners' sugar.\" Rated 5 out of 5 by 141 members. Appears in the Allrecipes Tried & True Thanksgiving & Christmas cookbook.", status:"complete" },
+
+{ id:62, title:"Black and White Brownies", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{yield:"20 bar cookies"},
+  source:null,
+  ingredients:["Butter and flour for baking pan","1 cup plus 6 tablespoons (3 ounces) cake flour, sifted after measuring","½ teaspoon salt","1 tablespoon instant coffee","4 ounces unsweetened chocolate, melted and cooled to room temperature","5½ ounces unsalted butter","1½ cups white chocolate, cut up","4 large eggs","1 cup, plus 10 tablespoons sugar","1 teaspoon vanilla"],
+  instructions:["Preheat the oven to 350 degrees. Lightly butter and flour a 9 by 13-inch baking pan and set aside. Blend the flour with salt and coffee and set aside.","In a double boiler, over medium heat, melt the chocolate. When melted, add the butter and melt, over low heat and stir until smooth; let cool to room temperature. While this is cooling, cut the white chocolate into bite-sized bits.","With an electric mixer beat the eggs and sugar for about 5 minutes or until light, thick and ribbony. When the chocolate has melted, fold it into the eggs along with the vanilla.","Gently with a rubber spatula, fold the flour into the batter in a few smooth swift strokes. Do not over mix or the brownies will be heavy. Fold in the white chocolate chunks and transfer the batter into the prepared baking pan.","Bake for 20 to 25 minutes or until the top springs back when you press it lightly with your fingertips, or when a toothpick inserted in the center comes out clean. Remove from the oven and let set until completely cool. Cut into rectangles and wrap individually in plastic wrap or foil to keep them very fresh."],
+  notes:null, status:"complete" },
+
+{ id:63, title:"Death By Chocolate Cookie", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{yield:"about 1½ dozen cookies", prep:"15 min", cook:"12 min"},
+  source:"Baker's One Bowl",
+  ingredients:["2 pkg. (16 squares) Baker's Semi-Sweet Baking Chocolate, divided","¾ cup firmly packed brown sugar","¼ cup butter or margarine","2 eggs","1 tsp vanilla","½ cup flour","¼ tsp Calumet Baking Powder","2 cups chopped nuts (optional)"],
+  instructions:["Heat oven to 350°F. Coarsely chop 8 squares (1 pkg.) of the chocolate; set aside.","Microwave remaining 8 squares chocolate in large microwavable bowl on HIGH 1-2 minutes. Stir until chocolate is melted and smooth.","Stir in sugar, butter, eggs and vanilla. Stir in flour and baking powder. Stir in reserved chopped chocolate and nuts.","Drop by ¼ cupfuls onto ungreased cookie sheet.","Bake 12 to 13 minutes or until cookies are puffed and feel set to the touch. Cool on cookie sheet 1 minute. Transfer to wire rack to cool completely."],
+  notes:"The photo of this card was blurry, so the brown sugar and butter amounts in particular are worth checking against the original before baking.", status:"complete" },
+
+{ id:64, title:"Peanut Butter Cupcakes With Chocolate Frosting", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{yield:"12 cupcakes"},
+  source:null,
+  ingredients:["Cupcakes: 1¼ cups flour","Cupcakes: 1½ tsp baking powder","Cupcakes: ½ tsp salt","Cupcakes: 1 cup light brown sugar","Cupcakes: 6 Tbsp unsalted butter, softened","Cupcakes: 1 tsp vanilla extract","Cupcakes: ½ cup smooth peanut butter","Cupcakes: 2 large eggs","Cupcakes: ½ cup whole milk","Frosting: 1 (12 oz) bag semisweet chocolate chips","Frosting: 1⅓ cup heavy cream","Garnish: peanut butter chips or peanut butter–filled chocolate candies, if desired"],
+  instructions:["Preheat oven to 350°F. Line 12 muffin cups with paper baking cups.","In a large bowl, sift together the flour, baking powder, and salt; set aside.","In another bowl, beat the brown sugar, butter, and vanilla extract. Add the peanut butter; beat until completely blended. Add the eggs, one at a time, beating well after each addition. Add the milk. Slowly add the flour mixture and beat until mixture is combined; do not overmix.","Fill each muffin cup with about ¼ cup of the batter. Bake 20-25 minutes, or until the cupcakes spring back when touched lightly. Let cool for at least 10 minutes before icing.","For the frosting, in a saucepan over low heat, stir the chocolate chips and heavy cream until the chocolate is completely melted and smooth. Transfer the mixture to a mixing bowl; refrigerate 1 hour, or until chilled throughout but not too firm. Beat the mixture until creamy, about 3 minutes.","Spread about ¼ cup of frosting over each cupcake. Garnish with peanut butter chips or peanut butter–filled chocolate candies, if desired."],
+  notes:"From a magazine clipping. Each serving: 502 cal, 32 g fat, 8 g protein, 51 g carb.", status:"complete" },
+
+{ id:65, title:"Homemade Mac and Cheese Casserole", categories:["Sides"],
+  meta:{servings:"8", prep:"20 min", cook:"25 min", total:"45 min"},
+  source:"SpendWithPennies.com — author Holly Nilsson",
+  ingredients:["12 oz dry macaroni","¼ cup butter","¼ cup flour","1½ cups milk","1 cup light cream (about 10-12% MF)","½ teaspoon dry mustard powder","1 teaspoon onion powder","salt & pepper to taste","1 can condensed cream of cheddar soup (10.75 oz), optional","4 cups sharp cheddar, divided","½ cup fresh parmesan cheese"],
+  instructions:["Preheat oven to 425 degrees.","Cook macaroni according to package directions. Drain and run under cold water.","Melt butter over medium heat in a large saucepan. Whisk in flour and let cook 2 minutes while stirring. Slowly whisk in cream, milk, mustard powder, onion powder, salt and pepper to taste. Cook over medium heat while stirring until thickened.","Remove from heat and stir in parmesan cheese and 3 cups cheddar cheese until melted. Add soup if using.","Toss cheese sauce and macaroni noodles together. Pour into a greased 9x13 pan. Top with remaining cheese.","Bake 18-24 minutes or until bubbly. Do not over cook. Cool 10-15 minutes before serving."],
+  notes:"\"This homemade Mac and Cheese Casserole is the best you've ever had. Tender noodles in a velvety sauce for the perfectly irresistible dish!!\" Rated 4.89 from 185 votes. Printed 7/4/2020.", status:"complete" },
+
+{ id:66, title:"Awesome and Easy Creamy Corn Casserole", categories:["Sides"],
+  meta:{servings:"8", prep:"5 min", cook:"45 min", total:"50 min"},
+  source:"Allrecipes.com — submitted by Ruthie Crickmer",
+  ingredients:["½ cup butter, melted","2 eggs, beaten","1 (8.5 ounce) package dry corn bread mix","1 (15 ounce) can whole kernel corn, drained","1 (14.75 ounce) can creamed corn","1 cup sour cream"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C), and lightly grease a 9x9 inch baking dish.","In a medium bowl, combine butter, eggs, corn bread mix, whole and creamed corn and sour cream. Spoon mixture into prepared dish.","Bake for 45 minutes in the preheated oven, or until the top is golden brown."],
+  notes:"\"A bit like a cross between corn souffle and a slightly sweet corn pudding!\" The ingredients can be doubled and baked in a 9x13 inch baking dish in almost the same amount of cooking time. Featured in the Allrecipes Tried & True Slow Cooker & Casserole cookbook.", status:"complete" },
+
+{ id:67, title:"Baked Potato Fans", categories:["Sides"],
+  meta:{servings:"4", prep:"5 min", total:"1 hr 5 min"},
+  source:"Kraft (kraftfoods.com)",
+  ingredients:["4 small baking potatoes (1½ lb.)","¼ cup Kraft Special Collection Sun-Dried Tomato Vinaigrette Dressing, divided","2 Tbsp. Kraft Shredded Parmesan Cheese"],
+  instructions:["Preheat oven to 375°F. Scrub potatoes thoroughly with brush; pat dry. Make 7 to 9 diagonal slices across tops of potatoes about ¾ of the way through, being careful to not cut all the way through to bottoms of potatoes.","Place potatoes on lightly greased baking sheet. While slightly spreading potatoes apart to open up the slices, drizzle each potato with 1 Tbsp. of the dressing. Bake 1 hour or until potatoes are cooked through.","Place hot potatoes on serving dish and sprinkle each with ½ Tbsp. of the cheese."],
+  notes:"\"Don't be fooled by the gorgeous presentation of these sumptuous potatoes — they're a cinch to make.\" As an alternative, substitute Kraft Shredded Cheddar Cheese for the Parmesan cheese.", status:"complete" },
+
+{ id:68, title:"Cheese Potatoes", categories:["Sides"],
+  meta:{},
+  source:null,
+  ingredients:["2 lb bag frozen hash browns","1 can cream of chicken soup","1 stick melted butter","1 cup sour cream","8 oz grated sharp cheddar"],
+  instructions:["Mix all ingredients.","Spray 9x13 pan with Pam.","Bake in the 9x13 pan for 1 hour at 350°."],
+  notes:"Handwritten on a Winnie the Pooh note sheet that reads: \"When I try to remember... I forget.\"", status:"complete" },
+
+{ id:69, title:"Basic Waffle", categories:["Breakfast"],
+  meta:{yield:"2 waffles"},
+  source:"Waffle cookbook (page 15, White Flour, Cheese and Meat Waffles)",
+  ingredients:["1 egg, room temperature and separated","1 cup all purpose flour","1 tsp. baking powder","⅛ tsp. salt","1 tbs. sugar","¾ cup milk","4 tbs. butter or margarine, melted and cooled"],
+  instructions:["Beat egg white in a small bowl until stiff and set aside.","Mix together dry ingredients and set aside.","Combine egg yolk, milk and melted butter. Add to dry ingredients, mixing until just blended.","Fold in beaten egg white until just mixed. Do not overbeat batter."],
+  notes:"Handwritten on the card: \"Double recipe for more than 2 waff.\" The printed \"3-4 waffles\" is crossed out and changed to 2. \"This basic recipe makes a wonderful, light and fluffy waffle.\"", status:"complete" },
+
+{ id:70, title:"Banana Waffles", categories:["Breakfast"],
+  meta:{yield:"4 waffles"},
+  source:"Waffle cookbook (page 71, Fruit Waffles)",
+  ingredients:["1 egg, room temperature and separated","1 cup all purpose flour","1 tsp. baking powder","⅛ tsp. salt","1 tbs. sugar","½ cup milk","1 cup mashed banana (about 2 medium, well ripened bananas)","4 tbs. butter or margarine, melted and cooled","2-3 tbs. chopped nuts (walnuts or pecans)"],
+  instructions:["Beat egg white in a small bowl until stiff and set aside.","Mix together dry ingredients and set aside.","Combine egg yolk, milk, banana and melted butter. Add to dry ingredients, mixing until just blended.","Add nuts and fold in with beaten egg white until just mixed. Do not overbeat batter."],
+  notes:"\"A superb banana waffle with lots of that favorite banana flavor. Very moist.\"", status:"complete" },
+
+{ id:71, title:"Broccoli Cheese Soup", categories:["Entrees"],
+  meta:{},
+  source:null,
+  ingredients:["½ cup butter","1 onion, chopped","1 (16 ounce) package frozen chopped broccoli","4 (14.5 ounce) cans chicken broth","1 (1 pound) loaf processed cheese food, cubed","2 cups milk","1 tablespoon garlic powder","⅔ cup cornstarch","1 cup water"],
+  instructions:["In a stockpot, melt butter over medium heat. Cook onion in butter until softened. Stir in broccoli, and cover with chicken broth. Simmer until broccoli is tender, 10 to 15 minutes.","Reduce heat, and stir in cheese cubes until melted. Mix in milk and garlic powder.","In a small bowl, stir cornstarch into water until dissolved. Stir into soup; cook, stirring frequently, until thick."],
+  notes:null, status:"complete" },
+
+{ id:72, title:"Buffalo Chicken Dip", categories:["Hors d'oeuvres"],
+  meta:{servings:"20", prep:"5 min", cook:"40 min", total:"45 min"},
+  source:"Allrecipes.com — submitted by NunPunch",
+  ingredients:["2 (10 ounce) cans chunk chicken, drained (or boil boneless, skinless chicken breasts instead)","2 (8 ounce) packages cream cheese, softened","1 cup Ranch dressing (or substitute blue cheese)","¾ cup pepper sauce, such as Frank's Red Hot (or Emeril's — 1 cup?)","1½ cups shredded Cheddar cheese (or omit)","1 bunch celery, cleaned and cut into 4 inch pieces","1 (8 ounce) box chicken-flavored crackers (or butter crackers)"],
+  instructions:["Heat chicken and hot sauce in a skillet over medium heat, until heated through. Stir in cream cheese and ranch dressing. Cook, stirring until well blended and warm. Mix in half of the shredded cheese, and transfer the mixture to a slow cooker. Sprinkle the remaining cheese over the top, cover, and cook on Low setting until hot and bubbly. Serve with celery sticks and crackers."],
+  notes:"Handwritten on the card: \"boil boneless skinless chicken breasts instead of canned chicken\"; \"Substitute Blue Cheese for Ranch\"; \"Omit Cheddar Cheese\"; and next to the hot sauce, \"or Emeril's (1 cup?)\" and, by the crackers, \"or butter crackers.\" \"This tangy, creamy dip tastes just like buffalo chicken wings. It's best served hot with crackers and celery sticks. Everyone loves the results!\" Rated 5 out of 5 by 301 members. Printed 12/30/2005.", status:"complete" },
+
+{ id:73, title:"Crab Dip", categories:["Hors d'oeuvres"],
+  meta:{servings:"16", prep:"15 min", cook:"30 min", total:"45 min"},
+  source:"Allrecipes.com — submitted by Laurie O'Grady",
+  ingredients:["11 ounces cream cheese, softened","1 small onion, finely chopped","5 tablespoons mayonnaise","2 (6 ounce) cans crabmeat, drained and flaked","⅛ teaspoon garlic powder","salt and pepper to taste","1 (1 pound) loaf round, crusty Italian bread"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C).","In a medium bowl, combine the cream cheese, onion, mayonnaise, crabmeat, garlic powder, salt and pepper. Spread mixture into a 1 quart baking dish.","Bake for 20 minutes in the preheated oven. While the dip is baking, cut a circle in the top of the bread, and scoop out the inside to create a bread bowl. Tear the removed bread into pieces for dipping.","Remove baked crab dip from the oven, and stir well. Spoon the mixture into the hollowed out loaf. Place bread bowl and chunks of bread on a medium baking sheet, and bake for an additional 10 minutes. Serve hot."],
+  notes:"\"A warm bread bowl is the perfect way to serve this creamy crab dip.\" Rated 5 out of 5 by 251 members.", status:"complete" },
+
+{ id:74, title:"Chicken Enchilada Dip", categories:["Hors d'oeuvres"],
+  meta:{servings:"30", prep:"15 min", cook:"50 min", total:"1 hr 15 min"},
+  source:"Allrecipes.com — submitted by Kelley",
+  ingredients:["1 pound skinless, boneless chicken breast halves","1 (8 ounce) package cream cheese, softened","1 (8 ounce) jar mayonnaise","1 (8 ounce) package shredded Cheddar cheese","1 (4 ounce) can diced green chile peppers","1 jalapeno pepper, finely diced"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Place chicken breast halves on a medium baking sheet.","Bake in the preheated oven 20 minutes, or until no longer pink. Remove from heat, cool and shred.","Place shredded chicken in a medium bowl, and mix in cream cheese, mayonnaise, Cheddar cheese, green chile peppers and jalapeno pepper. Transfer the chicken mixture to a medium baking dish.","Bake uncovered in the preheated oven 30 minutes, or until the edges are golden brown."],
+  notes:"\"This spicy baked chicken and cheese dip is a real crowd pleaser, and tastes great with chips or crackers.\" Rated 5 out of 5 by 244 members. Printed 9/22/2006.", status:"complete" },
+
+{ id:75, title:"Pepperoni Dip I", categories:["Hors d'oeuvres"],
+  meta:{servings:"8", prep:"10 min", cook:"10 min", total:"30 min"},
+  source:"Allrecipes.com — submitted by Barbara",
+  ingredients:["1 (8 ounce) package cream cheese, softened","½ cup sour cream","⅛ teaspoon garlic powder","¼ teaspoon dried oregano","1 cup pizza sauce","½ cup pepperoni sausage, diced (handwritten: Italian sausage)","¼ cup chopped onion","¼ cup chopped green bell pepper","1 cup shredded mozzarella cheese"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C).","In a small mixing bowl, combine cream cheese, sour cream, garlic powder and oregano. Spread this mixture into a 9-inch glass pie pan. Spread pizza sauce evenly over the cream cheese mixture. Arrange the pepperoni pieces, green bell pepper and onion over the sauce.","Bake for 10 minutes.","When the dish is removed from the oven, sprinkle the mozzarella cheese over the dish.","Return the pie pan to the oven and bake until the mozzarella cheese has melted."],
+  notes:"Handwritten next to the pepperoni: \"Italian sausage\" — a swap she made. \"Pepperoni lends an Italian authenticity to this pizza-without-the-dough. Ingredients are layered in a pie pan and baked for ten minutes.\" Rated 5 out of 5 by 34 members. The photo of this card was blurry and a few words at the right edge were cut off, so step 2 is worth a glance against the original.", status:"complete" },
+
+{ id:76, title:"Kicked Up Stuffed Garlic Bread", categories:["Sides"],
+  meta:{},
+  source:"Recipe courtesy Emeril Lagasse, 2001 (Television Food Network)",
+  ingredients:["1 loaf French or Italian bread, about 22 inches in length","12 tablespoons unsalted butter, softened","2 tablespoons extra-virgin olive oil","½ cup grated Parmesan","1½ teaspoons Essence (recipe follows on the original — not captured)","2 teaspoons minced garlic","1 tablespoon finely chopped parsley","¼ teaspoon salt","1 tablespoon olive or vegetable oil","¾ pound fresh mild or spicy Italian sausage, removed from the casing","1 cup thinly sliced yellow onion","½ cup thinly sliced green bell pepper","Pinch crushed red pepper","1 tablespoon chopped garlic"],
+  instructions:[],
+  notes:null, status:"incomplete", statusNote:"The photo shows only the ingredient list — the directions and the Essence seasoning recipe are on the next page and weren't captured. A handwritten note along the bottom edge of the card appears to read \"Bake - 425° 25-35 min,\" but it's cut off in the photo." },
+
+{ id:77, title:"Double Chili Cheese Dip", categories:["Hors d'oeuvres"],
+  meta:{servings:"12", prep:"5 min", cook:"20 min", total:"25 min"},
+  source:"Allrecipes.com — submitted by Kim",
+  ingredients:["1 (8 ounce) package cream cheese, softened","1 (15 ounce) can chili without beans","4 green onions, thinly sliced","¼ cup diced green chiles, drained","1 cup shredded Cheddar cheese"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Grease a 9-inch pie plate.","Spread cream cheese into the prepared pie plate. Top the cream cheese with chili, onions, chilies, and cheese.","Bake at 350 degrees F (175 degrees C) for 15 to 20 minutes."],
+  notes:"\"This is an easy appetizer that you can make at the last minute. I never have any leftovers. Serve with tortilla chips.\"", status:"complete" },
+
+{ id:78, title:"Italian Wedding Soup I", categories:["Entrees"], subcategories:{"Entrees":["Beef"]},
+  meta:{servings:"4", prep:"20 min", cook:"30 min", total:"50 min"},
+  source:"Allrecipes.com — submitted by Star Pooley",
+  ingredients:["½ pound extra-lean ground beef","1 egg, lightly beaten","2 tablespoons dry bread crumbs","1 tablespoon grated Parmesan cheese","½ teaspoon Italian seasoning (replaces the printed ½ teaspoon dried basil)","½ teaspoon onion powder","5¾ cups chicken broth","2 cups thinly sliced escarole","1 cup uncooked orzo pasta","⅓ cup finely chopped carrot"],
+  instructions:["In medium bowl, combine meat, egg, bread crumbs, cheese, basil and onion powder; shape into ¾ inch balls.","In large saucepan, heat broth to boiling; stir in escarole, orzo pasta, chopped carrot and meatballs. Return to boil, then reduce heat to medium. Cook at slow boil for 10 minutes, or until pasta is al dente. Stir frequently to prevent sticking."],
+  notes:"On the card, the dried basil is crossed out and \"Italian seasoning\" is handwritten in — so use Italian seasoning where step 1 says basil. \"Make a little extra to send on the honeymoon! This lovely soup combines extra lean ground beef made into meatballs with thinly sliced escarole or spinach, orzo macaroni, and finely chopped carrot.\" Rated 4½ stars.", status:"complete" },
+
+{ id:79, title:"Chicken Casserole", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{},
+  source:"Handwritten recipe card",
+  ingredients:["½ soup can chicken broth","1 (10½ ounce) can cream of mushroom soup","1 (10½ ounce) can cream of chicken soup","¼ teaspoon onion powder","3 cups cooked chicken pieces","4 cups cooked rice","1½ cups grated sharp cheese"],
+  instructions:["Mix all together and bake until hot throughout."],
+  notes:"The card doesn't give an oven temperature or baking time.", status:"complete" },
+
+{ id:80, title:"Turkey Tetrazzini", categories:["Entrees"],
+  meta:{},
+  source:"Handwritten recipe card",
+  ingredients:["¼ cup butter","¼ cup all-purpose flour","Milk (amount not written on the card)","½ teaspoon salt","⅛ teaspoon pepper","1½ cups diced roast turkey","1½ cups cooked spaghetti","¾ cup shredded Cheddar cheese","¾ cup dry bread crumbs","Melted butter (amount not written on the card)"],
+  instructions:["Melt ¼ cup butter. Add flour and stir until blended.","Gradually add milk and cook over low heat for 5 minutes, stirring constantly. Add seasonings.","Combine white sauce, turkey and cheese. Place in a buttered 2 quart casserole.","Combine bread crumbs and melted butter and sprinkle over top.","Bake at 325° for 25 minutes."],
+  notes:"The card doesn't list an amount for the milk or the melted butter, so you may need to judge those by eye (a standard white sauce is thin enough to coat the turkey and spaghetti).", status:"complete" },
+
+{ id:81, title:"Pumpkin Crumble", categories:["Desserts","Holidays"], subcategories:{"Desserts":["Cakes, Pies & Trifles"], "Holidays":["Thanksgiving"]},
+  meta:{},
+  source:"Handwritten recipe from Maggie",
+  ingredients:["1 package yellow cake mix (reserve 1 cup for the topping)","½ cup margarine","3 eggs","2 tablespoons flour","1 (29 ounce) can pumpkin","⅔ cup milk","1 cup brown sugar","1 teaspoon cinnamon","1 teaspoon ginger","½ teaspoon cloves","½ teaspoon nutmeg","Topping: 1 cup cake mix (reserved)","Topping: ½ cup sugar","Topping: 1 teaspoon cinnamon","Topping: ¼ cup margarine","Topping: 1 cup walnuts"],
+  instructions:["Reserve 1 cup of the cake mix for the topping.","Combine the remaining cake mix, margarine and 1 egg. Do NOT use a mixer. Press into a greased 9x13\" pan.","Combine pumpkin, spices, flour, brown sugar, 2 eggs and milk. Spread over the mixture in the pan.","For the topping, combine the cake mix, sugar, cinnamon, margarine and walnuts. Sprinkle over the pumpkin mixture.","Bake at 350° for 1 hour."],
+  notes:"The right edge of the photo cut off a few words in the crust step — it reads \"remaining cake mix, margarine, 1…\", and 1 egg is inferred from the 3 eggs in the ingredient list (2 go in the pumpkin layer). Tagged Thanksgiving as a pumpkin dessert.", status:"complete" },
+
+{ id:82, title:"Cherry Fluff (Allrecipes Version)", categories:["Desserts","Salads"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"16", prep:"5 min", total:"2 hr 5 min"},
+  source:"Allrecipes.com — submitted by Shay",
+  ingredients:["1 (21 ounce) can cherry pie filling","1 (14 ounce) can sweetened condensed milk","1 (20 ounce) can crushed pineapple, drained","1 (8 ounce) container frozen whipped topping, thawed"],
+  instructions:["In a large bowl, mix the cherry pie filling, sweetened condensed milk, crushed pineapple and whipped topping. Chill in the refrigerator at least 2 hours before serving."],
+  notes:"\"A quick and easy salad that is great for any occasion. This cool, shimmering treat makes a wonderful dessert, too.\" This is a second Cherry Fluff card, with slightly different can sizes from the other one in the box.", status:"complete" },
+
+{ id:83, title:"Pecan Pie Bars I", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{servings:"36", prep:"20 min", cook:"45 min", total:"1 hr 5 min"},
+  source:"Allrecipes.com — submitted by Marietta Strothmann",
+  ingredients:["3 cups all-purpose flour","½ cup white sugar","½ teaspoon salt","1 cup margarine","4 eggs","1½ cups light corn syrup","1½ cups white sugar","3 tablespoons margarine, melted","1½ teaspoons vanilla extract","2½ cups chopped pecans"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Lightly grease a 10x15 inch jellyroll pan.","In a large bowl, stir together the flour, ½ cup sugar, and salt. Cut in 1 cup of margarine until mixture resembles coarse crumbs. Sprinkle the mixture evenly over the prepared pan, and press in firmly.","Bake for 20 minutes in the preheated oven.","While the crust is baking, prepare the filling. In a large bowl mix together the eggs, corn syrup, 1½ cups sugar, 3 tablespoons margarine, and vanilla until smooth. Stir in the chopped pecans. Spread the filling evenly over the crust as soon as it comes out of the oven.","Bake for 25 minutes in the preheated oven, or until set. Allow to cool completely on a wire rack before slicing into bars."],
+  notes:"\"These pecan pie bars are great for the children and adults in any family.\" Makes 3 dozen.", status:"complete" },
+
+{ id:84, title:"The Best Banana Pudding", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{servings:"20", prep:"25 min", total:"25 min"},
+  source:"Allrecipes.com — submitted by Kenneth Strother",
+  ingredients:["1 (5 ounce) package instant vanilla pudding mix","2 cups cold milk","1 (14 ounce) can sweetened condensed milk","1 tablespoon vanilla extract","1 (12 ounce) container frozen whipped topping, thawed","1 (16 ounce) package vanilla wafers","14 bananas, sliced (as printed on the card)"],
+  instructions:["In a large mixing bowl, beat pudding mix and milk 2 minutes. Blend in condensed milk until smooth. Stir in vanilla and fold in whipped topping. Layer wafers, bananas and pudding mixture in a glass serving bowl. Chill until serving."],
+  notes:"\"No-cook banana pudding made with instant vanilla pudding mix, condensed milk and whipped topping.\" Rated 5 out of 5 by 76 members. Appears in the Allrecipes cookbook. The card reads \"14 bananas,\" which seems like a lot for a 20-serving pudding — worth checking against the original. The right edge of the photo was cut off by a word or two.", status:"complete" },
+
+{ id:85, title:"Pumpkin Cheesecake Bars", categories:["Desserts","Holidays"], subcategories:{"Desserts":["Cookies & Bars"], "Holidays":["Thanksgiving"]},
+  meta:{servings:"48"},
+  source:"Allrecipes.com — submitted by EAGLE BRAND",
+  ingredients:["1 (16 ounce) package pound cake mix","3 eggs, divided","2 tablespoons butter or margarine, melted","4 teaspoons pumpkin pie spice, divided","1 (8 ounce) package cream cheese, softened","1 (14 ounce) can EAGLE BRAND Sweetened Condensed Milk (NOT evaporated milk)","1 (15 ounce) can pumpkin","½ teaspoon salt","1 cup chopped nuts"],
+  instructions:["Preheat oven to 350 degrees F. In large mixing bowl, on low speed, combine cake mix, 1 egg, butter and 2 teaspoons pumpkin pie spice until crumbly. Press onto bottom of 15x10-inch jellyroll pan.","In large mixing bowl, beat cream cheese on low until fluffy. Gradually beat in EAGLE BRAND then remaining 2 eggs, pumpkin, remaining 2 teaspoons pumpkin pie spice and salt; mix well.","Pour over crust; sprinkle with nuts. Bake 30 to 35 minutes or until set. Cool. Chill; cut into bars. Store covered in refrigerator."],
+  notes:"\"These delicious pumpkin bars are made with a cakey crust layer, a creamy cheesecake layer, and a crunchy nut layer for maximum satisfaction.\" Rated 5 out of 5 by 17 members. Printed 10/14/2007. Tagged Thanksgiving as a pumpkin dessert.", status:"complete" },
+
+{ id:86, title:"Chocolate Trifle", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{servings:"12", prep:"30 min", cook:"25 min", total:"8 hr 55 min"},
+  source:"Allrecipes.com — submitted by Wayne",
+  ingredients:["1 (19.8 ounce) package brownie mix","1 (3.9 ounce) package instant chocolate pudding mix","½ cup water","1 (14 ounce) can sweetened condensed milk","1 (8 ounce) container frozen whipped topping, thawed","1 (12 ounce) container frozen whipped topping, thawed","1 (1.5 ounce) bar chocolate candy"],
+  instructions:["Prepare brownie mix according to package directions and cool completely. Cut into 1 inch squares.","In a large bowl, combine pudding mix, water and sweetened condensed milk. Mix until smooth, then fold in 8 ounces whipped topping until no streaks remain.","In a trifle bowl or glass serving dish, place half of the brownies, half of the pudding mixture and half of the 12 ounce container of whipped topping. Repeat layers. Shave chocolate onto top layer for garnish. Refrigerate 8 hours before serving."],
+  notes:"\"Trifle with layers of brownies, chocolate pudding and whipped topping chilled to perfection.\" Rated 5 out of 5 by 406 members. Appears in the Allrecipes Tried & True Favorites cookbook. Printed 6/17/2006.", status:"complete" },
+
+{ id:87, title:"Gooey Blondies", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{yield:"20 blondies"},
+  source:"Food TV (foodtv.com)",
+  ingredients:["3 cups, plus 3 tablespoons flour, sifted after measuring","½ teaspoon salt","1 teaspoon baking soda","½ teaspoon baking powder","8 ounces unsalted butter","2 cups, plus 10 tablespoons, packed, dark brown sugar","3 eggs, lightly beaten","1½ teaspoons vanilla extract","3 cups peanut butter chips","1 cup toasted pecans"],
+  instructions:["Preheat the oven to 350 degrees. Lightly grease and flour a 9 by 13-inch baking pan and set aside. Sift flour with salt, baking soda, baking powder and set aside.","Melt butter in a large sauce pan over low heat. Add the brown sugar, remove it from the heat and stir until completely blended; let cool to room temperature. Add eggs one at a time stirring well after each addition. Stir in the vanilla.","Transfer the mixture to a large mixing bowl. With a rubber spatula, fold the sifted flour into the batter with a few smooth swift strokes and stir just until batter is blended and smooth. Do not over mix or the blondies will be heavy. Stir in the chips and nuts and pour into a prepared pan. With a spatula, spread the batter to make sure it is even in thickness. Bake for 35 to 40 minutes until the top springs back when you press it lightly with your fingertips or when a toothpick, when inserted in the center of the dough comes out clean.","Remove the blondies from the oven and let them set until completely cool. Cut into rectangles and wrap individually in plastic or foil to keep them very fresh."],
+  notes:"The right edge of the photo cut off a word or two in the first step.", status:"complete" },
+
+{ id:88, title:"White Chocolate Peanut Butter Crunch", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{},
+  source:"Handwritten recipe card",
+  ingredients:["8 (2 ounce) vanilla bark coating squares","2 tablespoons creamy peanut butter","2 cups mini marshmallows","2 cups Rice Krispies","2 cups dry roasted peanuts"],
+  instructions:["Microwave coating in a large glass bowl on High 2 minutes or until melted, stirring every 30 seconds.","Stir in peanut butter until smooth. Stir in marshmallows, cereal and peanuts.","Drop by teaspoonfuls onto wax paper. Let stand 15 minutes or until firm."],
+  notes:null, status:"complete" },
+
+{ id:89, title:"Instant Pistachio Salad", categories:["Salads","Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"12", prep:"5 min", total:"35 min"},
+  source:"Allrecipes.com — submitted by Margit Wallin",
+  ingredients:["1 (20 ounce) can crushed pineapple, drained","1 (3 ounce) package instant pistachio pudding mix","1 (8 ounce) container frozen whipped topping, thawed","½ (10.5 ounce) package miniature marshmallows"],
+  instructions:["In a large bowl, combine the pineapple and dry pistachio pudding mix. Fold in thawed whipped topping and marshmallows until well mixed. Refrigerate until chilled and serve."],
+  notes:"\"Sweet and wonderful. Crushed pineapple and whipped topping are folded into pistachio pudding mix. The bowl is popped into the refrigerator to set and chill. Serves twelve.\" Rated 5 out of 5 by 97 members. Filed under both Salads and Desserts, like the other fluffy fruit salads.", status:"complete" },
+
+{ id:90, title:"Grape Jelly Meatballs", categories:["Hors d'oeuvres"],
+  meta:{},
+  source:"Handwritten recipe card",
+  ingredients:["2 pounds ground beef","2 eggs, slightly beaten","½ cup bread crumbs","½ cup water","Garlic powder","Salt","Pepper","½ cup grape jelly","Juice of 1 lemon","12 ounces chili sauce"],
+  instructions:["Combine beef, eggs, bread crumbs, water, salt, pepper and garlic powder.","Combine chili sauce, grape jelly and lemon juice in a large saucepan. Heat until jelly melts.","Put uncooked meatballs into sauce. Simmer 45 minutes."],
+  notes:"The card doesn't give amounts for the salt, pepper and garlic powder.", status:"complete" },
+
+{ id:91, title:"Gramma Brown's Corn Chowder", categories:["Entrees"],
+  meta:{servings:"10", prep:"15 min", cook:"55 min", total:"1 hr 10 min"},
+  source:"Allrecipes.com — submitted by Halle Hardin",
+  ingredients:["½ pound bacon","2 stalks celery, chopped","2 small onions, diced","2 tablespoons margarine","salt to taste","ground black pepper to taste","1 (14.75 ounce) can cream-style corn","1 (15.25 ounce) can whole kernel corn","4 cups chicken broth","2 cups milk","6 small potatoes, cubed","2 carrots, chopped","2 tablespoons all-purpose flour"],
+  instructions:["Fry bacon in pan until almost done. Add onions and celery, and saute until lightly browned.","Transfer to a cooking pot. Add cream-style corn, kernel corn, butter, and broth. Add carrots and potatoes. Cook for about 15 minutes.","Mix together flour and a little water to form a paste.","Add milk and flour paste. You might want to add more flour paste, depending on how thick you like your chowder. Simmer for 30 minutes or until you are ready to eat. Add salt and pepper to taste."],
+  notes:"\"This was my great-grandmother's recipe. It is very good to eat on a cold winter's day.\" The margarine in the ingredient list is the \"butter\" in step 2.", status:"complete" },
+
+{ id:92, title:"Caramel Apple Dip", categories:["Desserts","Hors d'oeuvres"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"8", prep:"1 min", cook:"5 min", total:"6 min"},
+  source:"Allrecipes.com — submitted by Lori",
+  ingredients:["16 individually wrapped caramels, unwrapped","¼ cup water","1 (8 ounce) package cream cheese","½ cup brown sugar"],
+  instructions:["In a medium saucepan over medium-low heat, or in the microwave, melt caramels with water, stirring frequently. Remove from heat. In a medium bowl, cream together cream cheese and sugar. Fold in caramel mixture. Serve immediately."],
+  notes:"\"A caramel cream cheese dip for apples or whatever!\" Rated 5 stars. Printed 9/5/2009.", status:"complete" },
+
+{ id:93, title:"Bacon Wrapped Smokies", categories:["Hors d'oeuvres"],
+  meta:{servings:"16", prep:"45 min", cook:"45 min", total:"1 hr 30 min"},
+  source:"Allrecipes.com — submitted by JILL1018",
+  ingredients:["1 pound sliced bacon, cut into thirds","1 (14 ounce) package beef cocktail wieners","¾ cup brown sugar, or to taste"],
+  instructions:["Preheat the oven to 325 degrees F (165 degrees C).","Refrigerate ⅔ of the bacon until needed. It is easier to wrap the wieners with cold bacon. Wrap each cocktail wiener with a piece of bacon and secure with a toothpick. Place on a large baking sheet. Sprinkle brown sugar generously over all.","Bake for 40 minutes in the preheated oven, until the sugar is bubbly. To serve, place the wieners in a slow cooker and keep on the low setting."],
+  notes:"Handwritten at the top of the card: \"Meat Candy.\" \"Time consuming but it is well worth it! The brown sugar and bacon grease combine beautifully and give such a great taste.\" Rated 5 stars. The right edge of the photo cut off a word in step 3.", status:"complete" },
+
+{ id:94, title:"Award Winning Soft Chocolate Chip Cookies", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{yield:"6 dozen (72 cookies)", prep:"15 min", cook:"12 min", total:"1 hr 40 min"},
+  source:"Allrecipes.com — submitted by Debbi Borsick",
+  ingredients:["4½ cups all-purpose flour","2 teaspoons baking soda","2 cups butter, softened","1½ cups packed brown sugar","½ cup white sugar","2 (3.4 ounce) packages instant vanilla pudding mix","4 eggs","2 teaspoons vanilla extract","4 cups semisweet chocolate chips","2 cups chopped walnuts (optional)"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Sift together the flour and baking soda, set aside.","In a large bowl, cream together the butter, brown sugar, and white sugar. Beat in the instant pudding mix until blended. Stir in the eggs and vanilla. Blend in the flour mixture. Finally, stir in the chocolate chips and nuts. Drop cookies by rounded spoonfuls onto ungreased cookie sheets.","Bake for 10 to 12 minutes in the preheated oven. Edges should be golden brown."],
+  notes:"\"Everybody wants this recipe when I take them in for a carry-in. To make them award winning, my daughter, Tegan, made them for a cookie baking contest and won a red ribbon! You can use any flavor pudding you like for this recipe.\" Featured in the Allrecipes Cookbook.", status:"complete" },
+
+{ id:95, title:"Cheese Cake", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{extra:"Chill overnight"},
+  source:"Typed recipe card (no source listed)",
+  ingredients:["Crust: crushed graham crackers (or a store-bought crushed graham cracker crust — follow the directions on the box)","Crust: Crisco, for greasing the pan","Batter: 5 packages (8 oz each) cream cheese","Batter: 2 cups sugar","Batter: 4 whole eggs plus 3 egg yolks","Batter: 2 cups sour cream","Batter: 2 tsp vanilla","Batter: ¼ cup cornstarch","Batter: ¼ cup oil","Batter: 1 tbs lemon juice","Batter: 1 pint heavy cream"],
+  instructions:["Grease a 10\" springform pan with Crisco and pour crushed graham cracker crumbs on the sides and bottom.","Beat the cream cheese until fluffy, add sugar and beat well. Add eggs, beating well. Add sour cream, vanilla and cornstarch. Add oil, heavy cream and lemon juice. Mix until smooth.","Pour into the chilled pan and bake at 350 degrees for 1 hour.","Let cool slowly. Chill overnight."],
+  notes:"\"This recipe calls for a 10\" springform pan. If you find it doesn't work, you might try a bigger one.\" The graham cracker crust can be bought already crushed in the baking aisle of any supermarket. The right edge of the photo cut off a few letters at the end of some lines.", status:"complete" },
+
+{ id:96, title:"Apple Crisp II", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"12", prep:"30 min", cook:"45 min", total:"1 hr 20 min"},
+  source:"Allrecipes.com — submitted by Diane Kester",
+  ingredients:["10 cups thinly sliced apples","1 cup white sugar","1 tablespoon all-purpose flour","1 teaspoon ground cinnamon","½ cup water","1 cup quick-cooking oats","1 cup all-purpose flour","1 cup packed brown sugar","¼ teaspoon baking powder","¼ teaspoon baking soda","½ cup butter, melted"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C).","Place the sliced apples in a 9x13 inch pan. Mix the white sugar, 1 tablespoon flour and ground cinnamon together, and sprinkle over apples. Pour water evenly over all.","Combine the oats, 1 cup flour, brown sugar, baking powder, baking soda and melted butter together. Crumble evenly over the apple mixture.","Bake at 350 degrees F (175 degrees C) for about 45 minutes."],
+  notes:"\"A simple dessert that's great served with ice cream.\"", status:"complete" },
+
+{ id:97, title:"Double Layer Chocolate Peanut Butter Pie", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{servings:"8", prep:"20 min", total:"4 hr 20 min"},
+  source:"Allrecipes.com — submitted by R Johnson",
+  ingredients:["½ (8 ounce) package cream cheese, softened","1 tablespoon white sugar","1 tablespoon cold milk","1 cup peanut butter","1 (8 ounce) container frozen whipped topping, thawed","1 (9 inch) prepared graham cracker crust","2 (3.9 ounce) packages instant chocolate pudding mix","2 cups cold milk","4 peanut butter cups, cut into ½ inch pieces"],
+  instructions:["In a large bowl, mix cream cheese, sugar, 1 tablespoon milk and peanut butter until smooth. Gently stir in 1½ cups of whipped topping. Spread mixture on bottom of pie crust.","In a second bowl, stir pudding mix with 2 cups milk until thick. Immediately stir in remaining whipped topping. Spread mixture over peanut butter layer.","Scatter peanut butter cups over top of pie. Cover and refrigerate for 4 hours."],
+  notes:"\"This is a very easy pie to whip up, tastes great, and always a favorite with children and adults alike!\" Rated 5 out of 5 by 68 members.", status:"complete" },
+
+{ id:98, title:"Strawberry Pretzel Squares", categories:["Desserts"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"20", prep:"25 min", total:"4 hr 55 min"},
+  source:"Printed recipe (Philadelphia Cream Cheese / Jell-O)",
+  ingredients:["2 cups finely crushed pretzels","½ cup sugar, divided","⅔ cup butter or margarine, melted","12 oz. (1½ [8-oz.] pkg.) PHILADELPHIA Cream Cheese, softened","2 Tbsp. milk","1 cup thawed COOL WHIP Whipped Topping","2 cups boiling water","1 pkg. (8-serving size) JELL-O Brand Strawberry Flavor Gelatin","1½ cups cold water","1 qt. (4 cups) strawberries, sliced"],
+  instructions:["Preheat oven to 350°F. Mix pretzels, ¼ cup of the sugar and the butter. Press firmly onto bottom of 13x9-inch baking pan. Bake 10 minutes. Cool.","Beat cream cheese, remaining ¼ cup sugar and milk until well blended. Gently stir in whipped topping. Spread over crust. Refrigerate until ready to use.","Meanwhile, stir boiling water into gelatin in large bowl at least 2 minutes until completely dissolved. Stir in cold water. Refrigerate 1½ hours or until thickened (spoon drawn through leaves definite impression). Stir in strawberries. Spoon over cream cheese layer. Refrigerate 3 hours or until firm. Cut into 20 squares to serve. Store leftover dessert in refrigerator."],
+  notes:"A second, gelatin-topped version of the strawberry pretzel dessert — different from the Strawberry Pretzel Salad already in the box.", status:"complete" },
+
+{ id:99, title:"Easiest Peanut Butter Fudge", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{servings:"15", prep:"15 min", cook:"5 min", total:"1 hr 20 min"},
+  source:"Allrecipes.com — submitted by Angie Hammond",
+  ingredients:["½ cup butter","2¼ cups brown sugar","½ cup milk","¾ cup peanut butter","1 teaspoon vanilla extract","3½ cups confectioners' sugar"],
+  instructions:["Melt butter in a medium saucepan over medium heat. Stir in brown sugar and milk. Bring to a boil and boil for 2 minutes, stirring frequently. Remove from heat. Stir in peanut butter and vanilla. Pour over confectioners' sugar in a large mixing bowl. Beat until smooth; pour into an 8x8 inch dish. Chill until firm and cut into squares."],
+  notes:"\"Peanut butter, brown sugar, butter, milk, confectioners' sugar and vanilla are the ingredients in this easy fudge.\" Rated 5 out of 5 by 397 members. Printed 12/14/2005.", status:"complete" },
+
+{ id:100, title:"Peanut Butter Balls III", categories:["Desserts","Holidays"], subcategories:{"Desserts":["Cookies & Bars"], "Holidays":["Christmas"]},
+  meta:{yield:"4 dozen (24 servings)"},
+  source:"Allrecipes.com — submitted by Nancy Puig",
+  ingredients:["2 cups creamy peanut butter","½ cup butter","4 cups confectioners' sugar","3 cups crisp rice cereal","2 cups semisweet chocolate chips"],
+  instructions:["Melt peanut butter and butter in saucepan, over low heat. In large bowl, mix crispy rice cereal and confectioners' sugar well. Pour melted peanut butter and butter over cereal and sugar and blend together thoroughly.","Form into 1 inch or smaller balls, spread on cookie sheets, chill till firm in refrigerator (over night is okay).","Melt chocolate in double boiler and keep melted while working with balls. A teaspoon is best to use in dipping the balls in chocolate. Dip good and place on cookie sheet. As you dip them place them back on cookie sheet and keep chilled till firm."],
+  notes:"\"This is another recipe for Peanut Butter balls. This one I got from my 96 year old neighbor, Mrs. Lucille Savage. She still makes them at Christmas and now I do too.\" Tagged Christmas because of that note.", status:"complete" },
+
+{ id:101, title:"Creamy Chicken and Wild Rice Soup", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{servings:"8", prep:"5 min", cook:"20 min", total:"25 min"},
+  source:"Allrecipes.com — submitted by Stephanie G",
+  ingredients:["4 cups chicken broth","2 cups water","2 cooked, boneless chicken breast halves, shredded","1 (4.5 ounce) package quick cooking long grain and wild rice with seasoning packet","½ teaspoon salt","½ teaspoon ground black pepper","¾ cup all-purpose flour","½ cup butter","2 cups heavy cream"],
+  instructions:["In a large pot over medium heat, combine broth, water and chicken. Bring just to boiling, then stir in rice, reserving seasoning packet. Cover and remove from heat.","In a small bowl, combine salt, pepper and flour. In a medium saucepan over medium heat, melt butter. Stir in contents of seasoning packet until mixture is bubbly. Reduce heat to low, then stir in flour mixture by tablespoons, to form a roux. Whisk in cream, a little at a time, until fully incorporated and smooth. Cook until thickened, 5 minutes.","Stir cream mixture into broth and rice. Cook over medium heat until heated through, 10 to 15 minutes."],
+  notes:"Handwritten at the bottom of the card: \"* add sauteed onion & garlic & carrots. Use rotisserie chicken to make easier.\" \"Instant wild rice is cooked in chicken broth with shredded chicken, then combined with thickened cream for a quick soup.\" Rated 5 out of 5 by 256 members. Printed 1/13/2008.", status:"complete" },
+
+{ id:102, title:"Baked French Toast", categories:["Breakfast"],
+  meta:{servings:"12", prep:"15 min", cook:"40 min", total:"15 hr"},
+  source:"Allrecipes.com — submitted by ANTLALA",
+  ingredients:["1 (1 pound) loaf French bread, cut diagonally in 1 inch slices","8 eggs","2 cups milk","1½ cups half-and-half cream","2 teaspoons vanilla extract","¼ teaspoon ground cinnamon","¾ cup butter","1⅓ cups brown sugar","3 tablespoons light corn syrup"],
+  instructions:["Butter a 9x13 inch baking dish. Arrange the slices of bread in the bottom. In a large bowl, beat together eggs, milk, cream, vanilla and cinnamon. Pour over bread slices, cover, and refrigerate overnight.","The next morning, preheat oven to 350 degrees F (175 degrees C). In a small saucepan, combine butter, brown sugar and corn syrup; heat until bubbling. Pour over bread and egg mixture.","Bake in preheated oven, uncovered, for 40 minutes."],
+  notes:"\"A sweet and sumptuous baked French toast recipe which is prepared the night before and baked in the morning.\" Rated 4½ stars. Printed 12/19/2010. The ready-in time includes the overnight rest.", status:"complete" },
+
+{ id:103, title:"Make Ahead French Toast", categories:["Breakfast","Holidays"], subcategories:{"Holidays":["Christmas"]},
+  meta:{servings:"8", prep:"15 min", cook:"45 min", total:"14 hr 10 min"},
+  source:"Allrecipes.com — submitted by Debbie Tate",
+  ingredients:["5 eggs, lightly beaten","1½ cups milk","1 cup half-and-half cream","1 teaspoon vanilla extract","½ (1 pound) loaf French bread, cut diagonally in 1 inch slices","½ cup butter, melted","1 cup light brown sugar","2 tablespoons maple syrup","1 cup chopped pecans"],
+  instructions:["In a large bowl, whisk together eggs, milk, cream and vanilla. Dip bread slices into egg mixture and place in a lightly greased 9x13 inch baking pan. Refrigerate overnight.","The next morning: Preheat oven to 350 degrees F (175 degrees C).","In a small bowl, combine butter, sugar, maple syrup and pecans. Spoon mixture over bread.","Bake in preheated oven until golden, about 40 minutes. Let stand 5 minutes before serving."],
+  notes:"\"We have made this French Toast for Christmas brunch for twenty four years! It originally came from the East Coast. If you like your French toast firmer, then cut back on the milk.\" Rated 5 out of 5 by 142 members. Tagged Christmas because of that note.", status:"complete" },
+
+{ id:104, title:"Chewy Peanut Butter Brownies", categories:["Desserts"], subcategories:{"Desserts":["Cookies & Bars"]},
+  meta:{servings:"16", prep:"15 min", cook:"25 min", total:"40 min"},
+  source:"Allrecipes.com — submitted by Jo",
+  ingredients:["½ cup peanut butter","⅓ cup margarine, softened","⅔ cup white sugar","½ cup packed brown sugar","2 eggs","½ teaspoon vanilla extract","1 cup all-purpose flour","1 teaspoon baking powder","¼ teaspoon salt"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Grease a 9x9 inch baking pan.","In a medium bowl, cream together peanut butter and margarine. Gradually blend in the brown sugar, white sugar, eggs, and vanilla; mix until fluffy. Combine flour, baking powder, and salt; stir into the peanut butter mixture until well blended.","Bake for 30 to 35 minutes in preheated oven, or until the top springs back when touched. Cool, and cut into 16 squares."],
+  notes:"\"These brownies have been a favorite in my family since I was a small child. Because they're so popular, I usually double the recipe. Great with chocolate frosting!\" Rated 4 out of 5 by 89 members. The card doesn't say to spread the batter into the pan — it goes in the greased 9x9 pan from step 1.", status:"complete" },
+
+{ id:105, title:"Strawnana Bread", categories:["Breakfast","Desserts"], subcategories:{"Desserts":["Muffins & Quick Breads"]},
+  meta:{yield:"2 loaves (24 servings)"},
+  source:"Allrecipes.com — submitted by Corwynn Darkholme",
+  ingredients:["4 eggs, lightly beaten","2 cups white sugar","1½ cups strawberries, mashed","1 cup mashed bananas","1 tablespoon orange zest","1 cup vegetable oil","3 cups all-purpose flour","1 teaspoon baking soda","1½ teaspoons ground cinnamon","½ teaspoon salt","¼ teaspoon ground nutmeg","1 cup chopped walnuts"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Grease two 9x5 inch pans.","In a medium bowl, mix together flour, baking soda, cinnamon, salt, and nutmeg.","In a large bowl, combine eggs, sugar, strawberries, bananas, orange peel, and oil. Beat with an electric mixer at medium speed for 2 minutes. Add flour mixture, and stir just until moistened. Stir in walnuts.","Bake for 1 hour, or until loaves test done. Remove to wire rack to cool."],
+  notes:"\"Quick and easy to make, oh so fruity, and very yummy!!\" Rated 5 out of 5 by 39 members.", status:"complete" },
+
+{ id:106, title:"Creamy Cajun Chicken Pasta", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{servings:"2", prep:"10 min", total:"25 min"},
+  source:"Food.com (recipe #39087) — by Lorac, 2002",
+  ingredients:["2 boneless skinless chicken breast halves, cut into thin strips","4 ounces linguine, cooked al dente","2 teaspoons Cajun seasoning (homemade or store-bought)","2 tablespoons butter","1 thinly sliced green onion","½ cup heavy whipping cream","2 tablespoons chopped sun-dried tomatoes","¼ teaspoon salt","¼ teaspoon dried basil","⅛ teaspoon ground black pepper","⅛ teaspoon garlic powder","Garnish: ¼ cup grated Parmesan cheese"],
+  instructions:["Place chicken and Cajun seasoning in a bowl and toss to coat.","In a large skillet over medium heat, sauté chicken in butter or margarine until chicken is tender, about 5 to 7 minutes.","Reduce heat, add green onion, heavy cream, tomatoes, basil, salt, garlic powder, black pepper and heat through.","Pour over hot linguine and toss with Parmesan cheese."],
+  notes:"Printed 8/6/2016.", status:"complete" },
+
+{ id:107, title:"Hoagie Bake", categories:["Sandwiches"],
+  meta:{servings:"8", prep:"15 min", cook:"35 min", total:"50 min"},
+  source:"Allrecipes.com — submitted by Cindy",
+  ingredients:["2 (8 ounce) packages refrigerated crescent rolls","¼ pound salami, sliced","¼ pound cooked ham, sliced","¼ pound pepperoni sausage, sliced","8 slices provolone cheese","8 slices Swiss cheese","3 eggs, beaten","2 tablespoons grated Parmesan cheese"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Coat a 9x13 inch baking dish with cooking spray.","Cover bottom of baking dish with 1 package crescent roll dough. Layer with salami, ham, and pepperoni. Cover meat with a layer of Provolone cheese and Swiss cheese. Spread ½ of the beaten eggs over the cheese. Top with second package of crescent rolls. Brush with remaining beaten eggs, and sprinkle with Parmesan cheese.","Bake, uncovered, in the preheated oven for 25 minutes. Cover with foil, and bake for another 10 minutes."],
+  notes:"\"Salami, ham and pepperoni are sandwiched, with Provolone and Swiss cheeses, between 2 layers of refrigerated crescent dough.\" Rated 5 out of 5 by 190 members.", status:"complete" },
+
+{ id:108, title:"Jalapeno Popper Spread", categories:["Hors d'oeuvres"],
+  meta:{servings:"32", prep:"10 min", cook:"3 min", total:"13 min"},
+  source:"Allrecipes.com — submitted by Denise_Ramsey",
+  ingredients:["2 (8 ounce) packages cream cheese, softened","1 cup mayonnaise","1 (4 ounce) can chopped green chilies, drained","2 ounces canned diced jalapeno peppers, drained","1 cup grated Parmesan cheese"],
+  instructions:["Stir together cream cheese and mayonnaise in a large bowl until smooth. Stir in green chiles and jalapeno peppers. Pour mixture into a microwave safe serving dish, and sprinkle with Parmesan cheese.","Microwave on High until hot, about 3 minutes."],
+  notes:"Handwritten on the card: \"bread crumbs / butter on top.\" \"This is an easy cream cheese spread to make, and it tastes just like the jalapeno poppers you wish you could make yourself! The hardest part of this recipe is not eating it all by yourself!\" Rated 5 out of 5 by 191 members.", status:"complete" },
+
+{ id:109, title:"Nutter Butter Frozen Peanut Butter Pie", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{servings:"8", prep:"15 min", extra:"Freeze 4 hr or overnight"},
+  source:"Kraft / creamcheese.com",
+  ingredients:["24 NUTTER BUTTER Sandwich Cookies","5 Tbsp. butter, melted","1 pkg. (8 oz.) PHILADELPHIA Cream Cheese, softened","1 cup creamy peanut butter","¾ cup sugar","1 Tbsp. vanilla","1 tub (8 oz.) COOL WHIP Whipped Topping, thawed, divided"],
+  instructions:["Crush cookies in zipper-style plastic bag with rolling pin or in food processor. Mix cookie crumbs and butter. Press onto bottom and sides of 9-inch pie plate.","Mix cream cheese, peanut butter, sugar and vanilla with electric mixer on medium speed until well blended. Gently stir in 1½ cups whipped topping.","Freeze 4 hours or overnight until firm. Let stand ½ hour or until pie can be cut easily. Garnish with remaining whipped topping and additional cookies, if desired."],
+  notes:null, status:"complete" },
+
+{ id:110, title:"Cheese Cake Cups", categories:["Desserts"], subcategories:{"Desserts":["Cakes, Pies & Trifles"]},
+  meta:{yield:"16 cupcakes", prep:"15 min", cook:"15 min", total:"30 min"},
+  source:"Allrecipes.com — submitted by Diana Doerner",
+  ingredients:["16 vanilla wafer cookies","2 (8 ounce) packages cream cheese, softened","¾ cup white sugar","2 eggs","1 teaspoon vanilla extract"],
+  instructions:["Preheat oven to 350 degrees F (175 degrees C). Line muffin pans with cupcake papers.","Place one wafer cookie in the bottom of each cupcake paper. In a medium bowl, cream together cream cheese and sugar. Beat in eggs and vanilla until smooth. Pour over wafers in cupcake papers.","Bake in preheated oven 15 minutes, until golden and set."],
+  notes:"\"Very easy recipe that can be made with kids. Top with chocolate chips or cherry pie filling, if you like.\"", status:"complete" },
+
+{ id:111, title:"Carla's Fruit Dip", categories:["Desserts","Hors d'oeuvres"], subcategories:{"Desserts":["Fruit Desserts & Cobblers"]},
+  meta:{servings:"10", prep:"10 min", total:"10 min"},
+  source:"Allrecipes.com — submitted by Clara Simons",
+  ingredients:["1 (8 ounce) container frozen whipped topping, thawed","1 (7 ounce) jar marshmallow creme","1 (3 ounce) package cream cheese"],
+  instructions:["In a mixing bowl, combine the frozen whipped topping, marshmallow creme, and cream cheese. Mix until smooth. Serve chilled."],
+  notes:"\"There's enough marshmallow cream in here to please anyone's craving.\" Rated 5 out of 5 by 130 members. Printed 12/14/2005.", status:"complete" },
+
+{ id:112, title:"Slow-Cooked Corn Chowder", categories:["Entrees"],
+  meta:{servings:"8", prep:"10 min", cook:"6 hr", total:"6 hr 10 min"},
+  source:"Allrecipes.com — submitted by Mary Hogue",
+  ingredients:["2½ cups milk","1 (14.75 ounce) can cream-style corn","1 (10.75 ounce) can condensed cream of mushroom soup, undiluted","1¾ cups frozen corn","1 cup frozen shredded hash brown potatoes","1 cup cubed fully cooked ham","1 large onion, chopped","2 tablespoons butter or margarine","2 teaspoons dried parsley flakes","salt and pepper to taste"],
+  instructions:["In a slow cooker, combine all ingredients. Cover and cook on low for 6 hours."],
+  notes:"\"I combine and refrigerate the ingredients for this easy chowder the night before,\" notes Mary Hogue of Rochester, Pennsylvania. \"In the morning, I pour the mixture into the slow cooker and turn it on before I leave for work. When I come home, a hot tasty meal awaits.\" Rated 4 out of 5 by 6 members.", status:"complete" },
+
+{ id:113, title:"Hot 'N Spicy Corn Dip", categories:["Hors d'oeuvres"],
+  meta:{yield:"3 cups dip (24 servings)", prep:"10 min", total:"30 min"},
+  source:"Generally Nutritious (Kraft)",
+  ingredients:["2 cups frozen corn, thawed, well drained","1 pkg. (8 oz.) PHILADELPHIA Neufchatel Cheese, ⅓ Less Fat than Cream Cheese, softened","1 large tomato, chopped (about 1 cup)","½ cup KRAFT 2% Milk Shredded Reduced Fat Four Cheese Mexican Style Cheese","1 Tbsp. finely chopped pickled jalapeño peppers","¼ tsp. chili powder","WHEAT THINS Snack Crackers"],
+  instructions:["Preheat oven to 350°F. Mix all ingredients except chili powder and crackers until well blended.","Spread into 9-inch pie plate; sprinkle with chili powder.","Bake 20 min. or until golden brown and bubbly. Serve hot with the crackers."],
+  notes:"Each serving is 2 Tbsp. dip and 16 crackers.", status:"complete" },
+
+{ id:114, title:"Tomato-Tortellini Soup", categories:["Entrees"],
+  meta:{servings:"4"},
+  source:"Prize Tested Recipes — Bobbie Harms, Erie, Colo., Four-Ingredient Lunches category, June 2006",
+  ingredients:["2 (14 ounce) cans reduced-sodium chicken broth or vegetable broth","1 (9 ounce) package refrigerated tortellini","½ of an 8-ounce tub cream cheese spread with chive and onion","1 (10¾- or 11-ounce) can condensed tomato or tomato bisque soup","Snipped fresh chives (optional)"],
+  instructions:["In a medium saucepan bring broth to boiling. Add tortellini; reduce heat. Simmer, uncovered, for 5 minutes. In a bowl whisk ⅓ cup of the hot broth into the cream cheese spread until smooth. Return all to saucepan along with tomato soup; heat through. Sprinkle with chives before serving."],
+  notes:"A $200 prize winner in the magazine's Prize Tested Recipes contest.", status:"complete" },
+
+{ id:115, title:"Hash Brown Breakfast Casserole", categories:["Breakfast"],
+  meta:{extra:"Chill 8 hours before baking"},
+  source:"Handwritten recipe card (two cards)",
+  ingredients:["1 lb ground pork sausage","¼ cup chopped onion","2½ cups frozen cubed hash browns","5 large eggs, lightly beaten","1¾ cups milk","2 cups (8 oz) shredded sharp cheddar cheese","1 cup all-purpose baking mix","¼ tsp salt","¼ tsp pepper"],
+  instructions:["Cook sausage and onion in a large skillet. Heat 5 min or until meat crumbles.","Stir in hash browns and cook 5–7 min or until sausage is no longer pink and potatoes are lightly browned. Drain on paper towels. Spoon into a greased 9x13 dish.","Stir together eggs, cheese and the next 4 ingredients. Pour evenly over the sausage mixture, stirring well.","Cover and chill 8 hours.","Bake covered with foil at 350° for 45 min. Uncover and bake 10–15 more minutes. Let stand 5 min."],
+  notes:"The \"serves\" line was left blank on the card. \"All-purpose baking mix\" is a biscuit mix such as Bisquick.", status:"complete" },
+
+{ id:116, title:"Sausage Gravy I", categories:["Breakfast"],
+  meta:{servings:"8", prep:"5 min", cook:"25 min", total:"30 min"},
+  source:"Allrecipes.com — submitted by Rene",
+  ingredients:["1 pound ground pork sausage","3 tablespoons bacon grease","¼ cup all-purpose flour","3 cups milk","½ teaspoon salt","¼ teaspoon ground black pepper"],
+  instructions:["Brown sausage in a large skillet over medium-high heat. Set aside, leaving the drippings in the skillet.","Mix bacon grease into the sausage drippings. Reduce heat to medium, combine with flour, and stir constantly until mixture just turns golden brown.","Gradually whisk milk into skillet. When the mixture is smooth, thickened, and begins to bubble, return the sausage to skillet. Season with salt and pepper. Reduce heat, and simmer for about 15 minutes."],
+  notes:"\"My mother learned how to make this while we lived in Nashville many years ago, and it is now a family favorite. Good old-fashioned sausage gravy. It's her most requested recipe from family and friends alike. Serve over biscuits or toast.\" The left edge of the first two ingredient lines was cut off in the photo; the amounts shown are as the printout reads (3 tablespoons bacon grease).", status:"complete" },
+
+{ id:117, title:"Zesty Slow Cooker Chicken Barbecue", categories:["Entrees"], subcategories:{"Entrees":["Chicken"]},
+  meta:{servings:"6", prep:"10 min", cook:"4 hr", total:"4 hr 10 min"},
+  source:"Allrecipes.com — submitted by Zanne Peters",
+  ingredients:["6 frozen skinless, boneless chicken breast halves","1 (12 ounce) bottle barbeque sauce","½ cup Italian salad dressing","¼ cup brown sugar","2 tablespoons Worcestershire sauce"],
+  instructions:["Place chicken in a slow cooker. In a bowl, mix the barbeque sauce, Italian salad dressing, brown sugar, and Worcestershire sauce. Pour over the chicken.","Cover, and cook 3 to 4 hours on High or 6 to 8 hours on Low."],
+  notes:"\"A quick-prep chicken breast recipe that gives a twist to basic barbecue chicken. I throw the chicken breasts frozen, and serve this with baked potatoes. The sauce makes a great topping for the potatoes. To vary the flavor, try different types of barbecue sauce.\" Rated 4½ stars.", status:"complete" },
+
+{ id:118, title:"Delicious Ham and Potato Soup", categories:["Entrees"],
+  meta:{servings:"8", prep:"20 min", cook:"25 min", total:"45 min"},
+  source:"Allrecipes.com — submitted by ELLIE11",
+  ingredients:["3½ cups peeled and diced potatoes","⅓ cup diced celery","⅓ cup finely chopped onion","¾ cup diced cooked ham","3¼ cups water","2 tablespoons chicken bouillon granules","½ teaspoon salt, or to taste","1 teaspoon ground white or black pepper, or to taste","5 tablespoons butter","5 tablespoons all-purpose flour","2 cups milk"],
+  instructions:["Combine the potatoes, celery, onion, ham and water in a stockpot. Bring to a boil, then cook over medium heat until potatoes are tender, about 10 to 15 minutes. Stir in the chicken bouillon, salt and pepper.","In a separate saucepan, melt butter over medium-low heat. Whisk in flour with a fork, and cook, stirring constantly until thick, about 1 minute. Slowly stir in milk as not to allow lumps to form until all of the milk has been added. Continue stirring over medium-low heat until thick, 4 to 5 minutes.","Stir the milk mixture into the stockpot, and cook soup until heated through. Serve immediately."],
+  notes:"\"This is a delicious recipe for ham and potato soup that a friend gave to me. It is very easy and the great thing about it is that you can add additional ingredients, more ham, potatoes, etc and it still turns out great.\" Rated 5 out of 5 by 861 members. Printed 10/19/2007.", status:"complete" },
+
+{ id:119, title:"Crispy Lazy Pork Potstickers", categories:["Entrees","Hors d'oeuvres"], subcategories:{"Entrees":["Pork"]},
+  meta:{yield:"18 potstickers", prep:"10 min", cook:"8 min", total:"18 min"},
+  source:"CiCi Li, Asian Home Cooking — cicili.tv/crispy-lazy-pork-potstickers",
+  ingredients:["Filling: 1½ lb ground pork","Filling: pinch of salt","Filling: pinch of white pepper","Filling: 1 tbsp soy sauce","Filling: 1 tbsp oyster sauce","Filling: 1 tbsp dark soy sauce","Filling: 1 tsp sesame oil","Filling: 1 large egg","Filling: 4 tbsp chicken stock","Filling: 1 tsp grated ginger","Filling: 3 scallion stalks, finely sliced","Filling: ½ cup garlic chives, finely chopped","Potstickers: 18 gyoza or dumpling wrappers","Potstickers: 1 tbsp cooking oil","Potstickers: ¾ cup water","Finishing: 1 scallion stalk, thinly sliced","Finishing: 1 tbsp soy sauce (optional)","Finishing: 1 tbsp chili oil"],
+  instructions:["Mix the ground pork with the salt until it turns sticky. Add the white pepper, soy sauce, oyster sauce, dark soy sauce and sesame oil. Add the egg and chicken stock and mix until fully combined. Finally, mix in the ginger, scallions and garlic chives.","Fill a pastry bag (or a zip-top bag held open in a glass) with the filling. Close the top and snip off the tip.","Pipe a line of filling across each wrapper. Dab on a little water if needed, fold the wrapper in half and press to seal. No pleating is required.","Add the oil to a pan off the heat and spread it out. Arrange the potstickers flat-side down. Turn the heat to medium and cook about 1 minute, until the bottoms begin to set.","Carefully pour in the water and cover right away. Steam about 6 minutes, until the pork reaches at least 160°F (71°C) in the center.","Uncover and let the water cook off. Then leave the potstickers undisturbed about 1 minute, until the bottoms are golden and crisp.","Sprinkle with scallion. Drizzle with soy sauce and chili oil, or serve them on the side for dipping. Serve right away while hot."],
+  notes:"Added from a web link (CiCi Li's recipe). Tips from the page: mixing the pork with salt first helps the filling bind and hold moisture; keep unused wrappers covered so they don't dry out; the first minute of pan-frying only sets the bottoms and the crisping happens after steaming. Ground chicken can stand in for pork but should reach at least 165°F (74°C). The filling can be made ahead and refrigerated, and the potstickers can be frozen in a single layer, then cooked from frozen with extra steaming time.", status:"complete" },
+
+{ id:120, title:"Kebab Meat", categories:["Entrees","Sandwiches"],
+  meta:{servings:"4", prep:"20 min", cook:"40 min", total:"1 hr"},
+  source:"The Modern Nonna (Snejana Andreeva) — themodernnonna.com/homemade-doner-kebab",
+  ingredients:["Meat: 450 g ground lamb (or any ground meat)","Meat: 1 onion, grated and processed into a paste with 1 tsp water","Meat: 3 garlic cloves, minced","Meat: 1 tsp salt","Meat: 1½ tsp sweet paprika","Meat: 1 tsp oregano","Meat: ¼ cup yogurt","Meat: 1 tbsp olive oil","To serve: warm pita or a bowl","To serve: lettuce","To serve: pickles","To serve: tomato","To serve: red onion","To serve: garlic sauce (store-bought garlic sauce or toum, or mix yogurt, salt, garlic and mayo)","To serve: fresh lemon juice, for finishing"],
+  instructions:["Preheat the oven to 400°F (200°C).","In a bowl, combine the ground meat with all the other meat ingredients and mix well.","Divide the mixture in half.","Place one half in the center of a sheet of parchment paper. Keep a small bowl of water (or oil) nearby to dip your fingers so the meat doesn't stick. Press and spread the meat into a thin, even rectangle. Repeat with the second half on its own sheet.","Starting from a long side, fold the parchment over the meat again and again until it forms a flat rope. Place the rolls on a baking sheet and bake at 400°F (200°C) for about 40 minutes, until cooked through.","Remove from the oven and let the rolls cool slightly. Carefully unroll them and break the meat apart.","Squeeze fresh lemon juice over the meat, then return it to the oven until lightly golden and slightly crisp.","Serve in a warm pita or a bowl with lettuce, pickles, tomato, red onion and garlic sauce."],
+  notes:"Added from a web link. Lamb is traditional, but ground beef, chicken or turkey also work. Plain or Greek yogurt works; full-fat tenderizes best. Chopped parsley or thyme adds brightness; smoked paprika gives a slow-cooked flavor and chili flakes add heat. Serve in a bowl or gluten-free pita to keep it gluten-free. Make ahead: mix and shape the meat up to a few hours ahead, cover and refrigerate, then cook just before serving. Leftovers keep in the fridge up to 3 days; reheat in the oven or a skillet. A reader tip from the comments: drain the fat partway through baking, or move the meat to a second pan, so it crisps rather than turns greasy. The post suggests serving with tzatziki, red cabbage slaw or Greek lemon potato stacks. The recipe gives no amount for the lemon juice.", status:"complete" }
+];
+
+const TABS = ["All","Breakfast","Desserts","Drinks","Entrees","Extras","Favorites","Holidays","Hors d'oeuvres","Salads","Sandwiches","Sides"];
+const SUBCATEGORIES = {
+  "Desserts": ["Cakes, Pies & Trifles","Cookies & Bars","Fruit Desserts & Cobblers","Muffins & Quick Breads"],
+  "Entrees": ["Beef","Chicken","Grill/Smoke","Pork","Seafood"],
+  "Holidays": ["Christmas","Easter","Thanksgiving"]
+};
+
+function loadFavorites(){
+  try {
+    const raw = localStorage.getItem('recipeBoxFavorites');
+    return raw ? JSON.parse(raw) : {};
+  } catch(e){ return {}; }
+}
+function saveFavorites(){
+  try { localStorage.setItem('recipeBoxFavorites', JSON.stringify(state.favorites)); } catch(e){}
+}
+
+let state = { category: "All", subcategory: "All", query: "", draft: null, openId: null, checked: {}, favorites: loadFavorites() };
+
+function metaChips(meta){
+  if(!meta) return "";
+  const order = ["servings","yield","prep","cook","total","extra"];
+  const labelMap = {servings:"Serves",yield:"Makes",prep:"Prep",cook:"Cook",total:"Total",extra:""};
+  let out = "";
+  order.forEach(k=>{
+    if(meta[k]){
+      const label = labelMap[k];
+      out += `<span class="chip">${label ? label+" "+escapeHtml(meta[k]) : escapeHtml(meta[k])}</span>`;
+    }
+  });
+  return out;
+}
+
+function escapeHtml(s){
+  if(s===null||s===undefined) return "";
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+}
+
+function matchesSearch(r, q){
+  if(!q) return true;
+  q = q.toLowerCase();
+  if(r.title.toLowerCase().includes(q)) return true;
+  return r.ingredients.some(i => i.toLowerCase().includes(q));
+}
+
+function matchesCategory(r){
+  if(state.category === "All") return true;
+  if(state.category === "Favorites") return !!state.favorites[r.id];
+  if(!r.categories.includes(state.category)) return false;
+  const subs = SUBCATEGORIES[state.category];
+  if(subs && state.subcategory !== "All"){
+    const rsubs = (r.subcategories && r.subcategories[state.category]) || [];
+    return rsubs.includes(state.subcategory);
+  }
+  return true;
+}
+
+function toggleFavorite(id, evt){
+  if(evt) evt.stopPropagation();
+  state.favorites[id] = !state.favorites[id];
+  if(!state.favorites[id]) delete state.favorites[id];
+  saveFavorites();
+  render();
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(state.openId !== null){
+    app.innerHTML = renderDetail(RECIPES.find(r=>r.id===state.openId));
+    attachDetailEvents();
+    window.scrollTo(0,0);
+    return;
+  }
+  const filtered = RECIPES.filter(r => matchesCategory(r) && matchesSearch(r, state.query))
+                           .sort((a,b) => a.title.localeCompare(b.title));
+  const showSubtabs = SUBCATEGORIES[state.category];
+
+  app.innerHTML = `
+    <header class="top">
+      <h1 class="display">Sky’s Recipe Box</h1>
+      <p class="sub">Thirty years of collected favorites, all in one place</p>
+    </header>
+    <div class="controls">
+      <div class="search-row">
+        <input type="search" id="searchInput" enterkeyhint="search" placeholder="Search by name or ingredient..." value="${escapeHtml(state.draft !== null ? state.draft : state.query)}">
+        <button class="btn" id="searchBtn">Search</button>
+        <button class="btn primary" id="surpriseBtn">Surprise me</button>
+      </div>
+      <div class="tabs" id="tabs">
+        ${TABS.map(c => `<div class="tab ${state.category===c?'active':''}" data-cat="${escapeHtml(c)}">${escapeHtml(c)}</div>`).join("")}
+      </div>
+      ${showSubtabs ? `
+      <div class="subtabs" id="subtabs">
+        ${["All", ...showSubtabs].map(sc => `<div class="subtab ${state.subcategory===sc?'active':''}" data-subcat="${escapeHtml(sc)}">${escapeHtml(sc)}</div>`).join("")}
+      </div>` : ""}
+    </div>
+    <p class="count-line">${filtered.length} recipe${filtered.length===1?'':'s'}${state.category!=="All" ? " in "+escapeHtml(state.category) : ""}${state.subcategory!=="All" && showSubtabs ? " › "+escapeHtml(state.subcategory) : ""}</p>
+    <div class="list">
+      ${filtered.length ? filtered.map(r => `
+        <div class="card" data-id="${r.id}">
+          <div class="tabmark"></div>
+          <div class="body">
+            <div class="body-main">
+              <h3>${escapeHtml(r.title)}</h3>
+              <div class="meta-line">${escapeHtml(r.categories.join(", "))}</div>
+              ${r.status==="incomplete" ? `<span class="flagchip">Scan incomplete</span>` : ""}
+            </div>
+            <button class="star-btn ${state.favorites[r.id]?'active':''}" data-star="${r.id}" aria-label="Toggle favorite">${state.favorites[r.id] ? '★' : '☆'}</button>
+          </div>
+        </div>
+      `).join("") : `<div class="empty">No recipes match that search. Try a different word, or clear the search box.</div>`}
+    </div>
+    <footer class="foot">A work in progress — more recipes are being added as they're scanned. Favorites are saved on this device.</footer>
+  `;
+
+  const si = document.getElementById('searchInput');
+  const applySearch = () => { state.query = si.value; state.draft = null; render(); };
+  si.addEventListener('input', () => {
+    state.draft = si.value;
+    if(si.value === "" && state.query !== ""){ applySearch(); const n = document.getElementById('searchInput'); if(n) n.focus(); }
+  });
+  si.addEventListener('keydown', e => { if(e.key === 'Enter'){ e.preventDefault(); applySearch(); } });
+  document.getElementById('searchBtn').addEventListener('click', applySearch);
+  document.getElementById('surpriseBtn').addEventListener('click', () => {
+    const pool = filtered.length ? filtered : RECIPES;
+    const pick = pool[Math.floor(Math.random()*pool.length)];
+    state.openId = pick.id;
+    state.checked = {};
+    render();
+  });
+  document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { state.category = t.dataset.cat; state.subcategory = "All"; render(); }));
+  const subtabsEl = document.getElementById('subtabs');
+  if(subtabsEl){
+    subtabsEl.querySelectorAll('.subtab').forEach(t => t.addEventListener('click', () => { state.subcategory = t.dataset.subcat; render(); }));
+  }
+  document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => { state.openId = parseInt(c.dataset.id); state.checked = {}; render(); }));
+  document.querySelectorAll('.star-btn').forEach(b => b.addEventListener('click', (e) => toggleFavorite(parseInt(b.dataset.star), e)));
+}
+
+function renderDetail(r){
+  const badges = r.categories.map(c => `<span class="cat-badge">${escapeHtml(c)}</span>`).join("") +
+    (r.subcategories ? Object.values(r.subcategories).flat().map(sc => `<span class="cat-badge sub">${escapeHtml(sc)}</span>`).join("") : "");
+  return `
+    <div class="detail">
+      <div class="detail-header">
+        <button class="back" id="backBtn">&larr; Recipes</button>
+        <button class="star-btn ${state.favorites[r.id]?'active':''}" id="detailStar" aria-label="Toggle favorite">${state.favorites[r.id] ? '★' : '☆'}</button>
+      </div>
+      <div class="badge-row">${badges}</div>
+      <h2 class="display">${escapeHtml(r.title)}</h2>
+      <div class="chips">${metaChips(r.meta)}</div>
+      ${r.status==="incomplete" ? `<div class="flagbanner"><strong>Heads up — this scan is incomplete</strong>${escapeHtml(r.statusNote)}</div>` : ""}
+      <div class="section-title">Ingredients</div>
+      <ul class="ingredients">
+        ${r.ingredients.length ? r.ingredients.map((ing,i) => `<li data-i="${i}" class="${state.checked[i]?'done':''}"><span class="box"></span><span>${escapeHtml(ing)}</span></li>`).join("") : `<li style="border:none;color:var(--ink-soft);">No ingredients captured for this one.</li>`}
+      </ul>
+      <div class="section-title">Instructions</div>
+      ${r.instructions.length ? `<ol class="steps">${r.instructions.map(s => `<li>${escapeHtml(s)}</li>`).join("")}</ol>` : `<p style="color:var(--ink-soft);">The instructions weren't captured in this scan.</p>`}
+      ${r.notes ? `<div class="notes-box">${escapeHtml(r.notes)}</div>` : ""}
+      ${r.source ? `<p class="source-line">Source: ${escapeHtml(r.source)}</p>` : ""}
+      <button class="btn print-btn" id="printBtn">Print this recipe</button>
+    </div>
+  `;
+}
+
+function attachDetailEvents(){
+  document.getElementById('backBtn').addEventListener('click', () => { state.openId = null; render(); });
+  document.getElementById('printBtn').addEventListener('click', () => window.print());
+  document.getElementById('detailStar').addEventListener('click', (e) => toggleFavorite(state.openId, e));
+  document.querySelectorAll('ul.ingredients li[data-i]').forEach(li => {
+    li.addEventListener('click', () => {
+      const i = li.dataset.i;
+      state.checked[i] = !state.checked[i];
+      li.classList.toggle('done');
+    });
+  });
+}
+
+render();
+</script>
+<script>
+if('serviceWorker' in navigator){ window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); }); }
+</script>
+</body>
+</html>
