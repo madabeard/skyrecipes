@@ -1,6 +1,6 @@
 // Sky's Recipe Box — offline support.
 // Bump VERSION whenever you publish a new copy so devices refresh their cache.
-const VERSION = 'recipe-box-v5';
+const VERSION = 'recipe-box-v6';
 const CORE = ['./', 'index.html', 'manifest.webmanifest',
   'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
 
